@@ -26,9 +26,11 @@ is not available on this phone, it says so instead of silently falling back to C
 <button id="copy" hidden>Copy results</button>
 <div id="summary"></div>
 <div id="log">Not run yet.</div>
-<script type="module">
-import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3/dist/transformers.min.js';
-
+<script>
+// No imports at load time: the page must render instantly in a memory-
+// constrained in-app webview. transformers.js is only fetched when the
+// user taps Run (dynamic import below). Previously the bundle was a
+// top-level static import and Safari killed the tab on load.
 const LANG = { en: 'eng_Latn', te: 'tel_Telu', hi: 'hin_Deva', gu: 'guj_Gujr' };
 const SENTENCES = {
   en: ['Good morning, how are you? The meeting starts at ten o\'clock.',
@@ -71,8 +73,9 @@ document.getElementById('run').onclick = async (e) => {
       sumEl.innerHTML = '<div class="big fail">No WebGPU — no result</div>';
       return;
     }
-    log('WebGPU detected. Loading NLLB-200-distilled-600M (q8, WebGPU)...');
+    log('WebGPU detected. Loading transformers.js + NLLB-200-distilled-600M (q8, WebGPU)...');
     const t0 = performance.now();
+    const { pipeline } = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3/dist/transformers.min.js');
     const translator = await pipeline('translation', 'Xenova/nllb-200-distilled-600M', {
       dtype: 'q8', device: 'webgpu',
     });
