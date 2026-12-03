@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JusTalk Local — WebGPU speed bench (phone)</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; margin: 0; padding: 16px; background: #0f1115; color: #e8e8e8; }
+  h1 { font-size: 19px; margin: 0 0 4px; }
+  p { font-size: 14px; color: #aaa; margin: 4px 0 12px; line-height: 1.45; }
+  button { font-size: 17px; padding: 12px 22px; border: 0; border-radius: 10px; background: #2f81f7; color: #fff; }
+  button:disabled { background: #444; }
+  #log { font-family: ui-monospace, monospace; font-size: 12.5px; white-space: pre-wrap; background: #16181d; border: 1px solid #2a2d34; border-radius: 8px; padding: 10px; margin-top: 12px; min-height: 120px; }
+  .pass { color: #3fb950; font-weight: 700; }
+  .fail { color: #f85149; font-weight: 700; }
+  .big { font-size: 22px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<h1>WebGPU speed bench — NLLB translation</h1>
+<p>Same 18 sentences as the desktop CPU bench. Tap Run once: it loads the model
+(~895 MB, cached after first load), warms up, then translates each sentence and
+times it. The bar for live calls is <b>median under 3 s per turn</b>. If WebGPU
+is not available on this phone, it says so instead of silently falling back to CPU.</p>
+<button id="run">Run bench</button>
+<div id="summary"></div>
+<div id="log">Not run yet.</div>
+<script type="module">
+import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3/dist/transformers.min.js';
+
+const LANG = { en: 'eng_Latn', te: 'tel_Telu', hi: 'hin_Deva', gu: 'guj_Gujr' };
+const SENTENCES = {
+  en: ['Good morning, how are you? The meeting starts at ten o\'clock.',
+       'Please send me the report by tomorrow evening, and let me know if anything is missing.'],
+  hi: ['नमस्ते, आप कैसे हैं? बैठक दस बजे शुरू होगी।',
+       'कृपया मुझे कल शाम तक रिपोर्ट भेज दीजिए।'],
+  te: ['నమస్కారం, మీరు ఎలా ఉన్నారు? సమావేశం పది గంటలకు ప్రారంభమవుతుంది.',
+       'దయచేసి నాకు రేపు సాయంత్రం లోపు నివేదిక పంపండి.'],
+  gu: ['નમસ્તે, તમે કેમ છો? મીટિંગ દસ વાગ્યે શરૂ થશે.',
+       'કૃપા કરીને મને આવતીકાલે સાંજ સુધીમાં રિપોર્ટ મોકલો.'],
+};
+const PAIRS = [['en','te'],['en','hi'],['en','gu'],['te','en'],['hi','en'],['gu','en'],['hi','te'],['te','hi']];
+const CODE_MIXED = [
+  { from: 'en', to: 'hi', text: 'Meeting kal hai, please join on time.' },
+  { from: 'en', to: 'te', text: 'Meeting kal hai, please join on time.' },
+];
+
+const logEl = document.getElementById('log');
+const sumEl = document.getElementById('summary');
+const log = (s) => { logEl.textContent += (logEl.textContent === 'Not run yet.' ? '' : '') + s + '\n'; };
+
+document.getElementById('run').onclick = async (e) => {
+  e.target.disabled = true;
+  logEl.textContent = '';
+  try {
+    if (!navigator.gpu) {
+      log('WebGPU NOT available in this browser — cannot measure phone GPU speed here.');
+      log('On iPhone, use Safari (iOS 26+). Chrome on iOS does not expose WebGPU.');
+      sumEl.innerHTML = '<div class="big fail">No WebGPU — no result</div>';
+      return;
+    }
+    log('WebGPU detected. Loading NLLB-200-distilled-600M (q8, WebGPU)...');
+    const t0 = performance.now();
+    const translator = await pipeline('translation', 'Xenova/nllb-200-distilled-600M', {
+      dtype: 'q8', device: 'webgpu',
+    });
+    log(`Model loaded in ${((performance.now() - t0) / 1000).toFixed(1)}s (device: webgpu)`);
+    await translator('Hello, how are you?', { src_lang: LANG.en, tgt_lang: LANG.hi });
+    log('Warm-up done.\n');
+    const lats = [];
+    for (const [from, to] of PAIRS) {
+      for (const text of SENTENCES[from]) {
+        const s = performance.now();
+        const out = await translator(text, { src_lang: LANG[from], tgt_lang: LANG[to] });
+        const ms = Math.round(performance.now() - s);
+        lats.push(ms);
+        log(`[${from}->${to}] ${ms}ms — ${out[0].translation_text}`);
+      }
+    }
+    for (const cm of CODE_MIXED) {
+      const s = performance.now();
+      const out = await translator(cm.text, { src_lang: LANG[cm.from], tgt_lang: LANG[cm.to] });
+      const ms = Math.round(performance.now() - s);
+      lats.push(ms);
+      log(`[${cm.from}->${cm.to} mixed] ${ms}ms — ${out[0].translation_text}`);
+    }
+    lats.sort((a, b) => a - b);
+    const median = lats[Math.floor(lats.length / 2)];
+    const p95 = lats[Math.floor(lats.length * 0.95)];
+    const mean = Math.round(lats.reduce((a, b) => a + b, 0) / lats.length);
+    const pass = median < 3000;
+    sumEl.innerHTML = `<div class="big ${pass ? 'pass' : 'fail'}">${pass ? 'PASS' : 'FAIL'} — median ${median}ms, p95 ${p95}ms, mean ${mean}ms, min ${lats[0]}ms, max ${lats[lats.length - 1]}ms (${lats.length} turns, WebGPU)</div>`
+      + `<p>Bar for live calls: median under 3,000 ms. CPU on desktop was 5,600 ms median.</p>`;
+  } catch (err) {
+    log('ERROR: ' + (err && err.message ? err.message : err));
+    sumEl.innerHTML = '<div class="big fail">Bench failed — see log</div>';
+  }
+};
+</script>
+</body>
+</html>
