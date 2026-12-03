@@ -34,7 +34,7 @@
 <div class="wrap">
   <h1>JusTalk Local</h1>
   <p class="sub">On-device translation prototype — no cloud, no key, no cap.</p>
-  <div class="banner">PROTOTYPE — Whisper-tiny + NLLB-200 (600M) + Kokoro run inside this tab via transformers.js. First load downloads ~400 MB of models (cached after). Telugu/Gujarati voice-over uses your phone's own voices — no on-device TTS model exists for them yet.</div>
+  <div class="banner">PROTOTYPE — Whisper-small + NLLB-200 (600M) + Kokoro run inside this tab via transformers.js. First load downloads ~1.2 GB of models (cached after). Speech: Hindi comes out in Devanagari; Gujarati/Telugu speech comes out in Devanagari and is converted on-device to the native script (see the script fix in transliterate.js — Whisper-tiny romanized everything, Whisper-base mixed scripts). Telugu/Gujarati voice-over uses your phone's own voices — no on-device TTS model exists for them yet.</div>
 
   <div class="step">
     <h2><span>1.</span> Languages &amp; models</h2>
@@ -83,8 +83,12 @@ document.getElementById('load').onclick = async (e) => {
       dtype: 'q8',
       progress_callback: p => { if (p.status === 'progress') setStatus(`NLLB: ${p.file} ${Math.round(p.progress)}%`); },
     });
-    setStatus('Loading Whisper-tiny (speech)…');
-    asr = await pipeline('automatic-speech-recognition', 'onnx-community/whisper-tiny', {
+    setStatus('Loading Whisper-small (speech)…');
+    // Whisper-small, not tiny: tiny romanizes hi/te/gu (0% native script),
+    // base mixes scripts (Hindi in Urdu script). Small gives Hindi in
+    // Devanagari and gu/te in Devanagari, converted to native script below.
+    // Cost: 289 MB download (vs 94 MB tiny) and ~2-4x realtime on CPU.
+    asr = await pipeline('automatic-speech-recognition', 'Xenova/whisper-small', {
       dtype: 'q4',
       progress_callback: p => { if (p.status === 'progress') setStatus(`Whisper: ${p.file} ${Math.round(p.progress)}%`); },
     });
@@ -118,6 +122,65 @@ document.getElementById('go').onclick = async () => {
   await translateText(text, document.getElementById('src').value, document.getElementById('tgt').value);
 };
 
+// --- script fix (inlined from transliterate.js — the prototype is a single
+// file so it works from file:// too; the repo copy is the canonical one) ---
+// Whisper-small renders Gujarati/Telugu in Devanagari. Devanagari, Gujarati
+// and Telugu share a near 1:1 Brahmi codepoint correspondence, so the
+// conversion is a deterministic offset map. Also cuts runaway repetitions.
+const GUJR_OFFSET = 0x0a80 - 0x0900, TELU_OFFSET = 0x0c00 - 0x0900;
+const OFFSET_RANGES = [[0x0901, 0x0939], [0x093d, 0x094d], [0x0960, 0x096f]];
+const NUKTA_BASE = { 0x0958: 0x0915, 0x0959: 0x0916, 0x095a: 0x0917, 0x095b: 0x091c, 0x095c: 0x0921, 0x095d: 0x0922, 0x095e: 0x092b, 0x095f: 0x092f };
+function devanagariTo(text, target) {
+  const offset = target === 'gujr' ? GUJR_OFFSET : TELU_OFFSET;
+  let out = '';
+  for (const ch of text) {
+    const cp = ch.codePointAt(0);
+    if (cp >= 0x0900 && cp <= 0x097f) {
+      let c = cp;
+      if (c === 0x093c) continue; // nukta mark: drop
+      if (c === 0x0950) { out += target === 'gujr' ? 'ૐ' : 'ఓం'; continue; }
+      if (c === 0x0970) { if (target === 'gujr') out += '૰'; continue; }
+      if (NUKTA_BASE[c]) c = NUKTA_BASE[c];
+      if (c === 0x0904) c = 0x0905;
+      let mapped = false;
+      for (const [lo, hi] of OFFSET_RANGES) if (c >= lo && c <= hi) { out += String.fromCodePoint(c + offset); mapped = true; break; }
+      if (!mapped) out += ch;
+    } else out += ch;
+  }
+  return out;
+}
+function scriptOf(ch) {
+  const cp = ch.codePointAt(0);
+  if (cp >= 0x0900 && cp <= 0x097f) return 'deva';
+  if (cp >= 0x0a80 && cp <= 0x0aff) return 'gujr';
+  if (cp >= 0x0c00 && cp <= 0x0c7f) return 'telu';
+  if (cp >= 0x0041 && cp <= 0x007a) return 'latn';
+  return null;
+}
+function dominantScript(text) {
+  const counts = {};
+  let total = 0;
+  for (const c of text) if (/\p{L}/u.test(c)) { const s = scriptOf(c); if (s) { counts[s] = (counts[s] || 0) + 1; total++; } }
+  let best = null, bestPct = 0;
+  for (const [s, n] of Object.entries(counts)) if (100 * n / (total || 1) > bestPct) { best = s; bestPct = 100 * n / (total || 1); }
+  return bestPct >= 50 ? best : null;
+}
+function truncateRunaway(text, minRun = 4) {
+  let run = 1;
+  const chars = [...text];
+  for (let i = 1; i < chars.length; i++) {
+    if (chars[i] === chars[i - 1]) { run++; if (run >= minRun) return chars.slice(0, i - minRun + 1).join('').trimEnd(); }
+    else run = 1;
+  }
+  return text;
+}
+function normalizeTranscript(text, lang) {
+  const clean = truncateRunaway(text);
+  if (lang === 'gu' && dominantScript(clean) === 'deva') return devanagariTo(clean, 'gujr');
+  if (lang === 'te' && dominantScript(clean) === 'deva') return devanagariTo(clean, 'telu');
+  return clean;
+}
+
 // --- mic: record, decode to 16 kHz mono, transcribe locally ---
 document.getElementById('rec').onclick = async (e) => {
   if (mediaRecorder && mediaRecorder.state === 'recording') { mediaRecorder.stop(); e.target.textContent = '🎙 Hold to speak (tap to start / stop)'; e.target.classList.remove('rec'); return; }
@@ -136,11 +199,15 @@ document.getElementById('rec').onclick = async (e) => {
     const pcm = new Float32Array(Math.floor(raw.length / ratio));
     for (let i = 0; i < pcm.length; i++) pcm[i] = raw[Math.floor(i * ratio)];
     const t0 = performance.now();
-    const out = await asr(pcm, { language: WHISPER_LANG[document.getElementById('src').value], task: 'transcribe' });
-    const heard = out.text.trim();
+    const srcLang = document.getElementById('src').value;
+    // no_repeat_ngram_size=2 breaks Whisper-small's Telugu repetition loop;
+    // max_new_tokens caps any runaway decode. Then fix the script.
+    const out = await asr(pcm, { language: WHISPER_LANG[srcLang], task: 'transcribe', no_repeat_ngram_size: 2, max_new_tokens: 160 });
+    const rawHeard = out.text.trim();
+    const heard = normalizeTranscript(rawHeard, srcLang);
     document.getElementById('heard').textContent = heard || '(nothing heard)';
-    setStatus(`Heard in ${Math.round(performance.now() - t0)} ms on-device.`);
-    if (heard) await translateText(heard, document.getElementById('src').value, document.getElementById('tgt').value);
+    setStatus(`Heard in ${Math.round(performance.now() - t0)} ms on-device.` + (heard !== rawHeard ? ` (script converted to ${srcLang === 'gu' ? 'Gujarati' : 'Telugu'})` : ''));
+    if (heard) await translateText(heard, srcLang, document.getElementById('tgt').value);
   };
   mediaRecorder.start();
   e.target.textContent = '■ Stop recording';

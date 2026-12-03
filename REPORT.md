@@ -71,6 +71,17 @@ Fast: **RTF 0.25–0.70** (2–4 s to transcribe 4–7 s of audio) for both tiny
 
 Bigger Whisper ≠ better here. Local STT needs either whisper-small/medium (untested, larger/slower) or a dedicated Indic ASR before it can feed translation.
 
+**Dec 3 fix (measured, `results/stt-script-fix.md`):** Whisper-small + loop guard
+(`no_repeat_ngram_size: 2`, `max_new_tokens: 160`) + script normalisation
+(`transliterate.js`, Devanagari→Gujarati/Telugu offset map) now ships in
+`index.html`. Native-script share on the fixtures: tiny 0%, base 0%, small 50%,
+**small+fix 100%**. Word recall: gu 0%→55.6%, te 0%→12.5% word-exact
+(~70% char-level), hi 56–78% (run variance). End-to-end through NLLB:
+greeting + time survive in 4/4 fixtures; the meeting clause is still wrong
+in 3/4 — the remaining blocker is small's **phonetic** accuracy (consonant
+confusions), not the script. Cost: small is 289 MB and RTF 2.3–3.8 on this
+CPU (vs tiny 0.25–0.54) — too slow for live turns without WebGPU.
+
 ### Text-to-speech
 
 - **MMS-TTS Hindi:** works, RTF 0.63 (faster than real-time), 114 MB, intelligible but robotic.

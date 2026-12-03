@@ -1,0 +1,67 @@
+[
+  {
+    "file": "gtts-en.wav",
+    "lang": "en",
+    "audioSeconds": 4.06,
+    "ms": 14523,
+    "rtf": 3.581,
+    "transcriptRaw": "Good morning, how are you? The meeting starts at 10.",
+    "transcript": "Good morning, how are you? The meeting starts at 10.",
+    "rawScript": "latn",
+    "fixedScript": "latn",
+    "runawayTruncated": false,
+    "expected": "Good morning, how are you? The meeting starts at ten."
+  },
+  {
+    "file": "gtts-gu.wav",
+    "lang": "gu",
+    "audioSeconds": 5.62,
+    "ms": 16481,
+    "rtf": 2.935,
+    "transcriptRaw": "नमस्ते, तमे केम्चो? मीटिंग दस वाँे सरु थशे",
+    "transcript": "નમસ્તે, તમે કેમ્ચો? મીટિંગ દસ વાઁે સરુ થશે",
+    "rawScript": "deva",
+    "fixedScript": "gujr",
+    "runawayTruncated": false,
+    "expected": "નમસ્તે, તમે કેમ છો? મીટિંગ દસ વાગ્યે શરૂ થશે."
+  },
+  {
+    "file": "gtts-hi.wav",
+    "lang": "hi",
+    "audioSeconds": 4.99,
+    "ms": 19065,
+    "rtf": 3.819,
+    "transcriptRaw": "नमस्ते, आप कैसे हैं? बैटख दस भजे शिरू होगी",
+    "transcript": "नमस्ते, आप कैसे हैं? बैटख दस भजे शिरू होगी",
+    "rawScript": "deva",
+    "fixedScript": "deva",
+    "runawayTruncated": false,
+    "expected": "नमस्ते, आप कैसे हैं? बैठक दस बजे शुरू होगी।"
+  },
+  {
+    "file": "gtts-te.wav",
+    "lang": "te",
+    "audioSeconds": 7.06,
+    "ms": 15966,
+    "rtf": 2.263,
+    "transcriptRaw": "नमस्कारम मीरु यला उन्नादू समायेशम पडिगंटलक। फ्रामबह मृँवॉचौं दी",
+    "transcript": "నమస్కారమ మీరు యలా ఉన్నాదూ సమాయేశమ పడిగంటలక౤ ఫ్రామబహ మృఁవ౉చౌం దీ",
+    "rawScript": "deva",
+    "fixedScript": "telu",
+    "runawayTruncated": false,
+    "expected": "నమస్కారం, మీరు ఎలా ఉన్నారు? సమావేశం పది గంటలకు ప్రారంభమవుతుంది."
+  },
+  {
+    "file": "mms-hi.wav",
+    "lang": "hi",
+    "audioSeconds": 4.32,
+    "ms": 12207,
+    "rtf": 2.826,
+    "transcriptRaw": "नमस्ते आप कैसे है? बैकक दस भजे सुरू होगी",
+    "transcript": "नमस्ते आप कैसे है? बैकक दस भजे सुरू होगी",
+    "rawScript": "deva",
+    "fixedScript": "deva",
+    "runawayTruncated": false,
+    "expected": "नमस्ते, आप कैसे हैं? बैठक दस बजे शुरू होगी।"
+  }
+]
