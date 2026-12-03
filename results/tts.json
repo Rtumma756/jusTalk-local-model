@@ -1,0 +1,15 @@
+[
+  {
+    "label": "kokoro",
+    "error": "Error: Unauthorized access to file: \"https://huggingface.co/onnx-community/Kokoro-82M/resolve/main/preprocessor_config.json\"."
+  },
+  {
+    "label": "mms-hin",
+    "text": "नमस्ते, आप कैसे हैं? बैठक दस बजे शुरू होगी।",
+    "ms": 2704,
+    "audioSeconds": 4.32,
+    "rtf": 0.626,
+    "file": "./results/audio/mms-hi.wav",
+    "samplingRate": 16000
+  }
+]

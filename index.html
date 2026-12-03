@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JusTalk Local — on-device translation prototype</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, system-ui, sans-serif; background: #0f172a; color: #f1f5f9; }
+  .wrap { max-width: 430px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 20px; margin: 8px 0 2px; }
+  .sub { color: #94a3b8; font-size: 13px; margin: 0 0 14px; }
+  .banner { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 10px 12px; font-size: 12px; color: #cbd5e1; margin-bottom: 14px; }
+  .step { background: #1e293b; border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+  .step h2 { font-size: 15px; margin: 0 0 10px; }
+  .step h2 span { color: #38bdf8; }
+  select, textarea, button { width: 100%; font-size: 15px; border-radius: 10px; border: 1px solid #334155; }
+  select { padding: 10px; background: #0f172a; color: #f1f5f9; margin-bottom: 8px; }
+  textarea { padding: 10px; background: #0f172a; color: #f1f5f9; min-height: 64px; resize: vertical; }
+  button { padding: 12px; background: #0284c7; color: #fff; border: none; font-weight: 600; margin-top: 8px; cursor: pointer; }
+  button.secondary { background: #334155; }
+  button:disabled { opacity: .5; }
+  .row { display: flex; gap: 8px; }
+  .row > * { flex: 1; }
+  #status { font-size: 13px; color: #7dd3fc; min-height: 18px; margin-top: 8px; white-space: pre-wrap; }
+  #heard, #translated { background: #0f172a; border-radius: 10px; padding: 10px; min-height: 44px; font-size: 15px; margin-top: 8px; }
+  #translated { border: 1px solid #0369a1; }
+  .label { font-size: 12px; color: #94a3b8; margin-top: 10px; }
+  .lat { font-size: 12px; color: #94a3b8; margin-top: 6px; }
+  .rec { background: #b91c1c !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>JusTalk Local</h1>
+  <p class="sub">On-device translation prototype — no cloud, no key, no cap.</p>
+  <div class="banner">PROTOTYPE — Whisper-tiny + NLLB-200 (600M) + Kokoro run inside this tab via transformers.js. First load downloads ~400 MB of models (cached after). Telugu/Gujarati voice-over uses your phone's own voices — no on-device TTS model exists for them yet.</div>
+
+  <div class="step">
+    <h2><span>1.</span> Languages &amp; models</h2>
+    <div class="row">
+      <select id="src"><option value="en">English</option><option value="te">Telugu</option><option value="hi">Hindi</option><option value="gu">Gujarati</option></select>
+      <select id="tgt"><option value="te">Telugu</option><option value="en">English</option><option value="hi">Hindi</option><option value="gu">Gujarati</option></select>
+    </div>
+    <button id="load">Load local models</button>
+    <div id="status">Models not loaded.</div>
+  </div>
+
+  <div class="step">
+    <h2><span>2.</span> Speak or type</h2>
+    <button id="rec" class="secondary" disabled>🎙 Hold to speak (tap to start / stop)</button>
+    <div class="label">Heard (original)</div>
+    <div id="heard">—</div>
+    <div class="label">Or type</div>
+    <textarea id="typed" placeholder="Type here…"></textarea>
+    <button id="go" disabled>Translate</button>
+  </div>
+
+  <div class="step">
+    <h2><span>3.</span> Translation</h2>
+    <div id="translated">—</div>
+    <div class="lat" id="lat"></div>
+    <button id="speak" class="secondary" disabled>🔊 Hear it</button>
+  </div>
+</div>
+
+<script type="module">
+import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3/dist/transformers.min.js';
+
+const LANG = { en: 'eng_Latn', te: 'tel_Telu', hi: 'hin_Deva', gu: 'guj_Gujr' };
+const WHISPER_LANG = { en: 'english', te: 'telugu', hi: 'hindi', gu: 'gujarati' };
+const statusEl = document.getElementById('status');
+const setStatus = t => statusEl.textContent = t;
+
+let translator = null, asr = null, tts = null;
+let mediaRecorder = null, chunks = [], audioCtx = null;
+
+document.getElementById('load').onclick = async (e) => {
+  e.target.disabled = true;
+  try {
+    setStatus('Loading NLLB-200 (translation)… ~300 MB first time');
+    translator = await pipeline('translation', 'Xenova/nllb-200-distilled-600M', {
+      dtype: 'q8',
+      progress_callback: p => { if (p.status === 'progress') setStatus(`NLLB: ${p.file} ${Math.round(p.progress)}%`); },
+    });
+    setStatus('Loading Whisper-tiny (speech)…');
+    asr = await pipeline('automatic-speech-recognition', 'onnx-community/whisper-tiny', {
+      dtype: 'q4',
+      progress_callback: p => { if (p.status === 'progress') setStatus(`Whisper: ${p.file} ${Math.round(p.progress)}%`); },
+    });
+    setStatus('Loading Kokoro (voice)…');
+    try {
+      tts = await pipeline('text-to-speech', 'onnx-community/Kokoro-82M', { dtype: 'q8' });
+    } catch (err) { console.warn('Kokoro unavailable, will use phone voices', err); tts = null; }
+    setStatus('Ready — all local. No audio or text leaves this device.');
+    document.getElementById('rec').disabled = false;
+    document.getElementById('go').disabled = false;
+  } catch (err) {
+    setStatus('Load failed: ' + err.message);
+    e.target.disabled = false;
+  }
+};
+
+async function translateText(text, from, to) {
+  const t0 = performance.now();
+  const out = await translator(text, { src_lang: LANG[from], tgt_lang: LANG[to] });
+  const ms = Math.round(performance.now() - t0);
+  document.getElementById('translated').textContent = out[0].translation_text;
+  document.getElementById('lat').textContent = `Translated in ${ms} ms on-device (text only, no audio upload).`;
+  document.getElementById('speak').disabled = false;
+  return out[0].translation_text;
+}
+
+document.getElementById('go').onclick = async () => {
+  const text = document.getElementById('typed').value.trim();
+  if (!text) return;
+  document.getElementById('heard').textContent = text;
+  await translateText(text, document.getElementById('src').value, document.getElementById('tgt').value);
+};
+
+// --- mic: record, decode to 16 kHz mono, transcribe locally ---
+document.getElementById('rec').onclick = async (e) => {
+  if (mediaRecorder && mediaRecorder.state === 'recording') { mediaRecorder.stop(); e.target.textContent = '🎙 Hold to speak (tap to start / stop)'; e.target.classList.remove('rec'); return; }
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  chunks = [];
+  mediaRecorder = new MediaRecorder(stream);
+  mediaRecorder.ondataavailable = ev => chunks.push(ev.data);
+  mediaRecorder.onstop = async () => {
+    stream.getTracks().forEach(t => t.stop());
+    setStatus('Transcribing on-device…');
+    const blob = new Blob(chunks, { type: mediaRecorder.mimeType });
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const buf = await audioCtx.decodeAudioData(await blob.arrayBuffer());
+    const raw = buf.getChannelData(0);
+    const ratio = buf.sampleRate / 16000;
+    const pcm = new Float32Array(Math.floor(raw.length / ratio));
+    for (let i = 0; i < pcm.length; i++) pcm[i] = raw[Math.floor(i * ratio)];
+    const t0 = performance.now();
+    const out = await asr(pcm, { language: WHISPER_LANG[document.getElementById('src').value], task: 'transcribe' });
+    const heard = out.text.trim();
+    document.getElementById('heard').textContent = heard || '(nothing heard)';
+    setStatus(`Heard in ${Math.round(performance.now() - t0)} ms on-device.`);
+    if (heard) await translateText(heard, document.getElementById('src').value, document.getElementById('tgt').value);
+  };
+  mediaRecorder.start();
+  e.target.textContent = '■ Stop recording';
+  e.target.classList.add('rec');
+  setStatus('Listening… tap Stop when done.');
+};
+
+// --- speak the translation: Kokoro for en/hi, phone voices otherwise ---
+document.getElementById('speak').onclick = async () => {
+  const text = document.getElementById('translated').textContent;
+  const to = document.getElementById('tgt').value;
+  if (!text || text === '—') return;
+  if (tts && (to === 'en' || to === 'hi')) {
+    const voice = to === 'en' ? 'af_heart' : 'hf_alpha';
+    const out = await tts(text, { speaker: voice });
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const buf = ctx.createBuffer(1, out.audio.length, out.sampling_rate);
+    buf.getChannelData(0).set(out.audio);
+    const src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination); src.start();
+    return;
+  }
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = { en: 'en-IN', te: 'te-IN', hi: 'hi-IN', gu: 'gu-IN' }[to];
+  speechSynthesis.speak(u);
+};
+</script>
+</body>
+</html>

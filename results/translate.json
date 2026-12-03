@@ -1,0 +1,141 @@
+{
+  "model": "Xenova/nllb-200-distilled-600M",
+  "dtype": "q8",
+  "loadMs": 167260,
+  "translations": 18,
+  "latencyMs": {
+    "min": 3288,
+    "median": 5613,
+    "p95": 9197,
+    "max": 9197,
+    "mean": 5533
+  },
+  "results": [
+    {
+      "from": "en",
+      "to": "te",
+      "ms": 6592,
+      "input": "Good morning, how are you? The meeting starts at ten o'clock.",
+      "output": "గుడ్ మార్నింగ్, మీరు ఎలా ఉన్నారు? సమావేశం పది గంటల ప్రారంభమవుతుంది."
+    },
+    {
+      "from": "en",
+      "to": "te",
+      "ms": 9197,
+      "input": "Please send me the report by tomorrow evening, and let me know if anything is missing.",
+      "output": "రేపు సాయంత్రం నాకైనా నివేదిక పంపండి. ఏదైనా తప్పిపోయినట్లయితే నాకు తెలియజేయండి."
+    },
+    {
+      "from": "en",
+      "to": "hi",
+      "ms": 5807,
+      "input": "Good morning, how are you? The meeting starts at ten o'clock.",
+      "output": "सुबह की सैर, आप कैसे हैं? बैठक दस बजे शुरू होती है।"
+    },
+    {
+      "from": "en",
+      "to": "hi",
+      "ms": 6598,
+      "input": "Please send me the report by tomorrow evening, and let me know if anything is missing.",
+      "output": "कृपया मुझे कल शाम तक रिपोर्ट भेजें, और मुझे बताएं कि क्या कुछ गायब है।"
+    },
+    {
+      "from": "en",
+      "to": "gu",
+      "ms": 7000,
+      "input": "Good morning, how are you? The meeting starts at ten o'clock.",
+      "output": "સુપ્રભાત, તમે કેવી રીતે છો? મીટિંગ દસ વાગ્યે શરૂ થાય છે."
+    },
+    {
+      "from": "en",
+      "to": "gu",
+      "ms": 8693,
+      "input": "Please send me the report by tomorrow evening, and let me know if anything is missing.",
+      "output": "કૃપા કરીને મને આવતીકાલે સાંજે રિપોર્ટ મોકલો, અને મને જણાવો કે જો કંઇ ખૂટે છે."
+    },
+    {
+      "from": "te",
+      "to": "en",
+      "ms": 4603,
+      "input": "నమస్కారం, మీరు ఎలా ఉన్నారు? సమావేశం పది గంటలకు ప్రారంభమవుతుంది.",
+      "output": "Hello, how are you? The meeting starts at ten."
+    },
+    {
+      "from": "te",
+      "to": "en",
+      "ms": 4705,
+      "input": "దయచేసి నాకు రేపు సాయంత్రం లోపు నివేదిక పంపండి.",
+      "output": "Please send me a report by tomorrow evening."
+    },
+    {
+      "from": "hi",
+      "to": "en",
+      "ms": 5096,
+      "input": "नमस्ते, आप कैसे हैं? बैठक दस बजे शुरू होगी।",
+      "output": "Hello, how are you? The meeting starts at ten."
+    },
+    {
+      "from": "hi",
+      "to": "en",
+      "ms": 3999,
+      "input": "कृपया मुझे कल शाम तक रिपोर्ट भेज दीजिए।",
+      "output": "Please send me the report by tomorrow evening."
+    },
+    {
+      "from": "gu",
+      "to": "en",
+      "ms": 5705,
+      "input": "નમસ્તે, તમે કેમ છો? મીટિંગ દસ વાગ્યે શરૂ થશે.",
+      "output": "Hello, why are you? The meeting will start at ten."
+    },
+    {
+      "from": "gu",
+      "to": "en",
+      "ms": 3696,
+      "input": "કૃપા કરીને મને આવતીકાલે સાંજ સુધીમાં રિપોર્ટ મોકલો.",
+      "output": "Please send me a report by tomorrow evening."
+    },
+    {
+      "from": "hi",
+      "to": "te",
+      "ms": 5806,
+      "input": "नमस्ते, आप कैसे हैं? बैठक दस बजे शुरू होगी।",
+      "output": "హలో, మీరు ఎలా ఉన్నారు? సమావేశం పది గంటలకు ప్రారంభమవుతుంది."
+    },
+    {
+      "from": "hi",
+      "to": "te",
+      "ms": 5613,
+      "input": "कृपया मुझे कल शाम तक रिपोर्ट भेज दीजिए।",
+      "output": "రేపు సాయంత్రం నా నివేదికను నాకు పంపండి."
+    },
+    {
+      "from": "te",
+      "to": "hi",
+      "ms": 4606,
+      "input": "నమస్కారం, మీరు ఎలా ఉన్నారు? సమావేశం పది గంటలకు ప్రారంభమవుతుంది.",
+      "output": "नमस्कार, आप कैसे हैं? बैठक दस बजे शुरू होगी।"
+    },
+    {
+      "from": "te",
+      "to": "hi",
+      "ms": 3288,
+      "input": "దయచేసి నాకు రేపు సాయంత్రం లోపు నివేదిక పంపండి.",
+      "output": "कृपया मुझे कल शाम तक रिपोर्ट भेजें।"
+    },
+    {
+      "from": "en",
+      "to": "hi",
+      "ms": 4180,
+      "input": "Meeting kal hai, please join on time.",
+      "output": "कल हैई, कृपया समय पर शामिल हों।"
+    },
+    {
+      "from": "en",
+      "to": "te",
+      "ms": 4407,
+      "input": "Meeting kal hai, please join on time.",
+      "output": "కల హే, దయచేసి సమయానికి చేరండి."
+    }
+  ]
+}

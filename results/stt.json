@@ -1,0 +1,47 @@
+[
+  {
+    "file": "gtts-en.wav",
+    "lang": "en",
+    "audioSeconds": 4.06,
+    "ms": 2181,
+    "rtf": 0.538,
+    "transcript": "Good morning, how are you? The meeting starts at 10.",
+    "expected": "Good morning, how are you? The meeting starts at ten."
+  },
+  {
+    "file": "gtts-gu.wav",
+    "lang": "gu",
+    "audioSeconds": 5.62,
+    "ms": 2296,
+    "rtf": 0.409,
+    "transcript": "Namaste, Tamay Gameshow, meeting des vagesharu thashay",
+    "expected": "નમસ્તે, તમે કેમ છો? મીટિંગ દસ વાગ્યે શરૂ થશે."
+  },
+  {
+    "file": "gtts-hi.wav",
+    "lang": "hi",
+    "audioSeconds": 4.99,
+    "ms": 2182,
+    "rtf": 0.437,
+    "transcript": "Namaste, you kesei hai, bethak das ba jishuru hogi",
+    "expected": "नमस्ते, आप कैसे हैं? बैठक दस बजे शुरू होगी।"
+  },
+  {
+    "file": "gtts-te.wav",
+    "lang": "te",
+    "audioSeconds": 7.06,
+    "ms": 1788,
+    "rtf": 0.253,
+    "transcript": "namaskaram, mirror yala unaru, samavisim padi gante la kupraaram vavutundi",
+    "expected": "నమస్కారం, మీరు ఎలా ఉన్నారు? సమావేశం పది గంటలకు ప్రారంభమవుతుంది."
+  },
+  {
+    "file": "mms-hi.wav",
+    "lang": "hi",
+    "audioSeconds": 4.32,
+    "ms": 1803,
+    "rtf": 0.417,
+    "transcript": "Namaste, how are you? Baikakdas bajay shuru hogi.",
+    "expected": "नमस्ते, आप कैसे हैं? बैठक दस बजे शुरू होगी।"
+  }
+]

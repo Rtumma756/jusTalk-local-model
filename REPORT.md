@@ -1,0 +1,101 @@
+# JusTalk Local Model — evaluation report
+
+**Date:** Dec 3, 2026 · **Measured on:** this VM — 4 shared AMD EPYC cores, no GPU, ~5 GB RAM free during tests · **Runtime:** transformers.js v3.8.1 (ONNX Runtime, CPU/WASM) · **Languages:** English, Telugu, Hindi, Gujarati
+
+## Verdict
+
+**Keep as a standalone offline/text fallback. Do NOT integrate into JusTalk's live call path yet.**
+
+The stack works end-to-end and has genuinely no cap, no key, no quota, no bill — the "full free" promise holds. But on CPU it is too slow and too error-prone for live calls: ~5.6 s median per translated turn (guardrail is p50 < 3 s), real meaning errors on everyday sentences, code-mixed speech garbled, and local speech recognition renders Telugu/Hindi/Gujarati in the wrong script. Its honest fit today is **offline typed-text translation** (type → translate, no network) for when Gemini and Groq are both down — not live voice calls.
+
+## What was built
+
+- `index.html` — working in-browser demo (Whisper-tiny + NLLB-200 + Kokoro/phone TTS). Open it in a browser; first load downloads ~1.1 GB of models, cached after.
+- `bench-translate.mjs` — NLLB-200-distilled-600M text translation benchmark (18 translations, 8 directed pairs + code-mixed).
+- `bench-stt.mjs` / `bench-stt-base.mjs` — Whisper-tiny vs Whisper-base transcription on the same audio fixtures.
+- `bench-tts.mjs` — Kokoro-82M + MMS-TTS-Hindi synthesis benchmark.
+- `bench-warmload.mjs` — cache-hit (2nd open) model load times.
+- `gen-fixtures.py` — test-audio generation via gTTS (fixtures only, not part of the runtime).
+- `results/*.json` — raw measured output.
+
+## Measured numbers
+
+### Model download sizes (ONNX files on disk)
+
+| Model | Size | Role |
+|---|---|---|
+| NLLB-200-distilled-600M (q8) | 895 MB (476 MB decoder + 419 MB encoder) | translation |
+| Whisper-tiny (q4) | 96 MB | speech-to-text |
+| Whisper-base (q4) | 139 MB | speech-to-text (comparison) |
+| MMS-TTS Hindi (fp32) | 114 MB | text-to-speech |
+| **Full stack (NLLB + tiny + MMS-hin)** | **~1.1 GB first download** | |
+| transformers.js + onnxruntime (Node) | 256 MB | runtime (browser uses the 888 KB CDN WASM build instead) |
+
+### Load times
+
+| Model | Cold (incl. download) | Warm (cached, 2nd open) |
+|---|---|---|
+| NLLB-200 q8 | 167 s | 11.9 s |
+| Whisper-tiny q4 | 37 s | 2.2 s |
+| Whisper-base q4 | 42 s | — |
+| MMS-TTS-hin | 27 s | 1.8 s |
+
+### Translation — NLLB-200-distilled-600M (q8, CPU)
+
+18 short-sentence translations: **median 5.6 s, mean 5.5 s, min 3.3 s, max 9.2 s** per turn. Guardrails p50 < 3 s / p95 < 6 s: **fail** (p50 5.6 s, p95 9.2 s). A live turn would cost STT (~0.5 s) + translation (~5.6 s) + TTS (~0.6× audio length) ≈ **7 s+ per turn on this CPU**. Research notes WebGPU cuts NLLB to ~0.5–1 s, but the translation pipeline on WebGPU was reported crashy in early 2026 — untested here.
+
+### Translation quality (meaning and essence, not just words)
+
+Mostly good on clean sentences — but with real errors:
+
+| Pair | Input | Output | Judgement |
+|---|---|---|---|
+| en→hi | Good morning, how are you? … | सुबह की **सैर**, आप कैसे हैं? … | ❌ "Good morning" became "morning **walk**" |
+| gu→en | નમસ્તે, તમે કેમ છો? … | Hello, **why are you?** … | ❌ "how are you" became "why are you" |
+| en→te | Good morning … | గుడ్ మార్నింగ్, మీరు ఎలా ఉన్నారు? … | ✓ meaning kept (transliterated greeting) |
+| en→te | Please send me the report … | రేపు సాయంత్రం **నాకైనా** నివేదిక పంపండి … | ~ awkward ("to me even") but understandable |
+| en→gu | Good morning … | સુપ્રભાત, તમે કેવી રીતે છો? … | ✓ good |
+| te→en, hi→en, gu→en (report sentence) | … | Please send me (a) report by tomorrow evening. | ✓ good |
+| hi→te, te→hi | … | … | ✓ good |
+| en→hi (code-mixed) | Meeting kal hai, please join on time. | **कल हैई**, कृपया समय पर शामिल हों। | ❌ "Meeting" dropped, "हैई" garbled |
+| en→te (code-mixed) | Meeting kal hai, please join on time. | **కల హే**, దయచేసి సమయానికి చేరండి. | ❌ "Meeting kal hai" mangled |
+
+Code-mixed speech (English + Hindi/Telugu in one sentence — how real calls actually sound) is the weak spot. NLLB handles one language at a time; mixed input garbles.
+
+### Speech-to-text — Whisper on CPU
+
+Fast: **RTF 0.25–0.70** (2–4 s to transcribe 4–7 s of audio) for both tiny and base. English is perfect. **Indian languages are the problem — script, not speed:**
+
+- **Whisper-tiny:** renders everything in Latin script. Telugu "నమస్కారం, మీరు ఎలా ఉన్నారు?" → "namaskaram, mirror yala unaru, …" (phonetically close, misspelled). Hindi → "Namaste, you kesei hai, bethak das ba jishuru hogi" (readable Hinglish, sloppy). Gujarati → "Namaste, Tamay Gameshow, …" (badly mangled).
+- **Whisper-base:** *worse* for display — script confusion. Hindi came out in **Urdu script** (نمستے آپ کیسے ہیں …). Telugu came out as a mix of **Tamil + Urdu + Telugu** scripts in one sentence. Unusable as translation input without a script-normalisation step.
+
+Bigger Whisper ≠ better here. Local STT needs either whisper-small/medium (untested, larger/slower) or a dedicated Indic ASR before it can feed translation.
+
+### Text-to-speech
+
+- **MMS-TTS Hindi:** works, RTF 0.63 (faster than real-time), 114 MB, intelligible but robotic.
+- **Kokoro-82M: BLOCKED.** The `onnx-community/Kokoro-82M` repo returns "Unauthorized access" — it is gated and needs a Hugging Face account/token. Not a free drop-in despite the docs.
+- **Telugu/Gujarati TTS: does not exist in transformers.js.** Xenova ships MMS-TTS for eng, rus, hin, yor, spa, fra, ara, ron, vie, deu, kor, por — **no te, no gu**. The demo falls back to the phone's own voices (`speechSynthesis`) for te/gu, which is the only on-device option for those two languages today. (Server-side, Piper TTS has te/gu voices and is MIT-licensed — untested here.)
+
+## Path (b) — self-hosted server (SeamlessM4T-v2 / faster-whisper + NLLB + Piper)
+
+**Evaluated, not run.** Reasons: SeamlessM4T-v2-large is an 8.6 GB download needing ~5–6 GB RAM (fp16); this VM has 7.7 GB total and no GPU, and Meta's own docs say CPU inference is "very slow" and a CUDA GPU is "strongly recommended". Published numbers: on an M2 Pro *with* GPU acceleration, RTF 0.13 (~0.7 s for 5 s of audio); SeamlessStreaming targets ~2 s latency but is a research model that needs a GPU. It is also **CC-BY-NC 4.0** (non-commercial), has no browser path, and needs a server that is always on. A server cascade (faster-whisper + NLLB + Piper) would be faster than the browser stack (CTranslate2 int8 beats ONNX WASM) but inherits the same two core problems — NLLB latency and Whisper script confusion — while adding hosting. Not worth building until the model problems are solved.
+
+## Licenses (matters if JusTalk ever charges)
+
+- NLLB-200: **CC-BY-NC 4.0 — non-commercial.** Free for personal use; cannot be in a paid product.
+- Whisper: MIT/Apache — fine. MMS-TTS models: CC-BY-NC. Kokoro: Apache 2.0 (but gated ONNX build). Piper: MIT.
+- SeamlessM4T: CC-BY-NC 4.0.
+
+## Hardware it realistically needs
+
+- **This prototype (CPU):** 4 cores, ~2 GB free RAM, ~1.1 GB download once. Works, but ~7 s/turn.
+- **For live calls:** a phone/desktop with WebGPU (NLLB ~0.5–1 s/turn claimed, needs verification on a real phone) **plus** a fixed STT story for te/hi/gu. Without both, it stays a text fallback.
+- **Server path:** a GPU box (16 GB VRAM for SeamlessM4T-large) or a Mac with Apple Silicon + MPS.
+
+## Recommendation
+
+1. **Keep as standalone** (`jusTalk-local-model`, demo + benchmarks). Do not wire into JusTalk's live calls.
+2. **Useful now as:** offline typed-text translation when Gemini and Groq are both down — the no-cap promise holds, and text quality on clean sentences is good.
+3. **If pursued further, in order:** (a) measure NLLB on a real phone with WebGPU — if it lands under ~1.5 s/turn, latency is solved; (b) fix STT — test whisper-small and/or an Indic ASR (AI4Bharat) and add romanized→native-script normalisation; (c) test Piper TTS for te/gu voices server-side, or accept phone voices; (d) re-test code-mixed input against any new engine.
+4. **Drop** the SeamlessM4T server path unless a GPU appears — CPU cannot do it in real time.
