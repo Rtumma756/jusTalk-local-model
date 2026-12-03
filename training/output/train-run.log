@@ -1,0 +1,13 @@
+threads=4 device=cpu
+train rows: 960
+by direction: {('eng_Latn', 'hin_Deva'): 119, ('eng_Latn', 'guj_Gujr'): 113, ('hin_Deva', 'tel_Telu'): 128, ('guj_Gujr', 'eng_Latn'): 131, ('hin_Deva', 'eng_Latn'): 120, ('tel_Telu', 'hin_Deva'): 134, ('eng_Latn', 'tel_Telu'): 112, ('tel_Telu', 'eng_Latn'): 103}
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/512 [00:00<?, ?it/s]Loading weights: 100%|██████████| 512/512 [00:00<00:00, 29093.57it/s]
+/home/hatch/workspace/jusTalk-local-model/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3206: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+trainable params: 1,179,648 || all params: 616,253,440 || trainable%: 0.1914
+tokenize:   0%|          | 0/960 [00:00<?, ? examples/s]tokenize:   7%|▋         | 64/960 [00:00<00:01, 536.27 examples/s]tokenize:  33%|███▎      | 320/960 [00:00<00:00, 1390.80 examples/s]tokenize:  60%|██████    | 576/960 [00:00<00:00, 1688.15 examples/s]tokenize:  93%|█████████▎| 896/960 [00:00<00:00, 2015.90 examples/s]tokenize: 100%|██████████| 960/960 [00:00<00:00, 1570.58 examples/s]
+  0%|          | 0/120 [00:00<?, ?it/s]/home/hatch/workspace/jusTalk-local-model/.venv/lib/python3.12/site-packages/torch/utils/data/dataloader.py:759: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  super().__init__(loader)
+  1%|          | 1/120 [01:51<3:41:57, 111.91s/it]  2%|▏         | 2/120 [03:21<3:13:56, 98.61s/it]   2%|▎         | 3/120 [04:37<2:52:03, 88.24s/it]

@@ -1,0 +1,141 @@
+eval rows: 40 from training/data/eval_flores.jsonl
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/512 [00:00<?, ?it/s]Loading weights: 100%|██████████| 512/512 [00:00<00:00, 27598.36it/s]
+[transformers] Both `max_new_tokens` (=64) and `max_length`(=200) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  eng_Latn->guj_Gujr: 5 rows in 108s
+[transformers] Both `max_new_tokens` (=64) and `max_length`(=200) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  eng_Latn->hin_Deva: 5 rows in 97s
+[transformers] Both `max_new_tokens` (=64) and `max_length`(=200) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  eng_Latn->tel_Telu: 5 rows in 111s
+[transformers] Both `max_new_tokens` (=64) and `max_length`(=200) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  guj_Gujr->eng_Latn: 5 rows in 38s
+[transformers] Both `max_new_tokens` (=64) and `max_length`(=200) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  hin_Deva->eng_Latn: 5 rows in 23s
+[transformers] Both `max_new_tokens` (=64) and `max_length`(=200) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  hin_Deva->tel_Telu: 5 rows in 41s
+[transformers] Both `max_new_tokens` (=64) and `max_length`(=200) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  tel_Telu->eng_Latn: 5 rows in 40s
+[transformers] Both `max_new_tokens` (=64) and `max_length`(=200) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  tel_Telu->hin_Deva: 5 rows in 25s
+base pass: 8.0 min
+[transformers] Both `max_new_tokens` (=64) and `max_length`(=200) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  eng_Latn->guj_Gujr: 5 rows in 41s
+[transformers] Both `max_new_tokens` (=64) and `max_length`(=200) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  eng_Latn->hin_Deva: 5 rows in 29s
+[transformers] Both `max_new_tokens` (=64) and `max_length`(=200) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  eng_Latn->tel_Telu: 5 rows in 35s
+[transformers] Both `max_new_tokens` (=64) and `max_length`(=200) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  guj_Gujr->eng_Latn: 5 rows in 19s
+[transformers] Both `max_new_tokens` (=64) and `max_length`(=200) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  hin_Deva->eng_Latn: 5 rows in 16s
+[transformers] Both `max_new_tokens` (=64) and `max_length`(=200) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  hin_Deva->tel_Telu: 5 rows in 32s
+[transformers] Both `max_new_tokens` (=64) and `max_length`(=200) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  tel_Telu->eng_Latn: 5 rows in 30s
+[transformers] Both `max_new_tokens` (=64) and `max_length`(=200) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  tel_Telu->hin_Deva: 5 rows in 28s
+adapter pass: 3.9 min
+{
+  "eval_file": "training/data/eval_flores.jsonl",
+  "rows": 40,
+  "runs": {
+    "base": {
+      "overall": {
+        "chrf": 53.59,
+        "bleu": 24.38
+      },
+      "per_direction": {
+        "eng_Latn->guj_Gujr": {
+          "chrf": 59.6,
+          "bleu": 33.57,
+          "n": 5
+        },
+        "eng_Latn->hin_Deva": {
+          "chrf": 49.29,
+          "bleu": 25.72,
+          "n": 5
+        },
+        "eng_Latn->tel_Telu": {
+          "chrf": 55.97,
+          "bleu": 9.59,
+          "n": 5
+        },
+        "guj_Gujr->eng_Latn": {
+          "chrf": 63.02,
+          "bleu": 28.82,
+          "n": 5
+        },
+        "hin_Deva->eng_Latn": {
+          "chrf": 63.56,
+          "bleu": 38.53,
+          "n": 5
+        },
+        "hin_Deva->tel_Telu": {
+          "chrf": 51.47,
+          "bleu": 12.45,
+          "n": 5
+        },
+        "tel_Telu->eng_Latn": {
+          "chrf": 48.56,
+          "bleu": 24.24,
+          "n": 5
+        },
+        "tel_Telu->hin_Deva": {
+          "chrf": 42.78,
+          "bleu": 19.83,
+          "n": 5
+        }
+      }
+    },
+    "adapter": {
+      "overall": {
+        "chrf": 53.87,
+        "bleu": 24.62
+      },
+      "per_direction": {
+        "eng_Latn->guj_Gujr": {
+          "chrf": 59.6,
+          "bleu": 33.57,
+          "n": 5
+        },
+        "eng_Latn->hin_Deva": {
+          "chrf": 51.46,
+          "bleu": 27.21,
+          "n": 5
+        },
+        "eng_Latn->tel_Telu": {
+          "chrf": 55.97,
+          "bleu": 9.59,
+          "n": 5
+        },
+        "guj_Gujr->eng_Latn": {
+          "chrf": 63.02,
+          "bleu": 28.82,
+          "n": 5
+        },
+        "hin_Deva->eng_Latn": {
+          "chrf": 63.59,
+          "bleu": 38.55,
+          "n": 5
+        },
+        "hin_Deva->tel_Telu": {
+          "chrf": 51.47,
+          "bleu": 12.45,
+          "n": 5
+        },
+        "tel_Telu->eng_Latn": {
+          "chrf": 48.56,
+          "bleu": 24.24,
+          "n": 5
+        },
+        "tel_Telu->hin_Deva": {
+          "chrf": 42.78,
+          "bleu": 19.83,
+          "n": 5
+        }
+      }
+    }
+  }
+}
+wrote results/eval-flores.json

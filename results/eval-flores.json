@@ -1,0 +1,426 @@
+{
+  "report": {
+    "eval_file": "training/data/eval_flores.jsonl",
+    "rows": 40,
+    "runs": {
+      "base": {
+        "overall": {
+          "chrf": 53.59,
+          "bleu": 24.38
+        },
+        "per_direction": {
+          "eng_Latn->guj_Gujr": {
+            "chrf": 59.6,
+            "bleu": 33.57,
+            "n": 5
+          },
+          "eng_Latn->hin_Deva": {
+            "chrf": 49.29,
+            "bleu": 25.72,
+            "n": 5
+          },
+          "eng_Latn->tel_Telu": {
+            "chrf": 55.97,
+            "bleu": 9.59,
+            "n": 5
+          },
+          "guj_Gujr->eng_Latn": {
+            "chrf": 63.02,
+            "bleu": 28.82,
+            "n": 5
+          },
+          "hin_Deva->eng_Latn": {
+            "chrf": 63.56,
+            "bleu": 38.53,
+            "n": 5
+          },
+          "hin_Deva->tel_Telu": {
+            "chrf": 51.47,
+            "bleu": 12.45,
+            "n": 5
+          },
+          "tel_Telu->eng_Latn": {
+            "chrf": 48.56,
+            "bleu": 24.24,
+            "n": 5
+          },
+          "tel_Telu->hin_Deva": {
+            "chrf": 42.78,
+            "bleu": 19.83,
+            "n": 5
+          }
+        }
+      },
+      "adapter": {
+        "overall": {
+          "chrf": 53.87,
+          "bleu": 24.62
+        },
+        "per_direction": {
+          "eng_Latn->guj_Gujr": {
+            "chrf": 59.6,
+            "bleu": 33.57,
+            "n": 5
+          },
+          "eng_Latn->hin_Deva": {
+            "chrf": 51.46,
+            "bleu": 27.21,
+            "n": 5
+          },
+          "eng_Latn->tel_Telu": {
+            "chrf": 55.97,
+            "bleu": 9.59,
+            "n": 5
+          },
+          "guj_Gujr->eng_Latn": {
+            "chrf": 63.02,
+            "bleu": 28.82,
+            "n": 5
+          },
+          "hin_Deva->eng_Latn": {
+            "chrf": 63.59,
+            "bleu": 38.55,
+            "n": 5
+          },
+          "hin_Deva->tel_Telu": {
+            "chrf": 51.47,
+            "bleu": 12.45,
+            "n": 5
+          },
+          "tel_Telu->eng_Latn": {
+            "chrf": 48.56,
+            "bleu": 24.24,
+            "n": 5
+          },
+          "tel_Telu->hin_Deva": {
+            "chrf": 42.78,
+            "bleu": 19.83,
+            "n": 5
+          }
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "src_lang": "eng_Latn",
+      "tgt_lang": "hin_Deva",
+      "src": "Tommy Dreamer said \"Luna was the first Queen of Extreme. My first manager. Luna passed away on the night of two moons. Pretty unique just like her. Strong woman.\"",
+      "tgt": "टॉमी ड्रीमर ने कहा “लूना पहली क्वीन ऑफ़ एक्सट्रीम थी. मेरी पहली मैनेजर. लूना की मृत्यु दो चाँद वाली मशहूर रात में हुई थी. वह रात उसकी तरह ही ख़ास थी. वह बेहद शक्तिशाली महिला थी.” ",
+      "out_base": "टॉमी ड्रीमर ने कहा था, \"लून एक्सट्रीम की पहली रानी थी, मेरा पहला प्रबंधक था, लून दो चंद्रमाओं की रात में निधन हो गया, उसकी तरह ही अनूठी, मजबूत महिला।\"",
+      "out_adapter": "टॉमी ड्रीमर ने कहा था, \"लून एक्सट्रीम की पहली रानी थी, मेरा पहला प्रबंधक था, लून दो चंद्रमाओं की रात में निधन हो गया, उसकी तरह ही अनूठी, मजबूत महिला।\""
+    },
+    {
+      "src_lang": "eng_Latn",
+      "tgt_lang": "hin_Deva",
+      "src": "It was to last for the next 40 years and would be fought for real, by proxy armies, on battlefields from Africa to Asia, in Afghanistan, Cuba and many other places.",
+      "tgt": "इसे अगले 40 सालों तक चलना था और यह असली में, छद्म सेनाओं द्वारा, अफ़्रीका से लेकर एशिया तक की युद्धभूमियों पर, अफ़गानिस्तान, क्यूबा और दूसरी कई जगहों पर होना था.",
+      "out_base": "यह अगले 40 वर्षों तक चलेगा और यह युद्ध के मैदानों पर अफगानिस्तान, क्यूबा और कई अन्य स्थानों पर, प्रतिनिधि सेनाओं द्वारा लड़ा जाएगा।",
+      "out_adapter": "यह अगले 40 वर्षों तक चलेगा और यह युद्ध अफ्रीका से लेकर एशिया तक अफगानिस्तान, क्यूबा और कई अन्य स्थानों पर युद्ध के मैदानों पर, प्रॉक्सी सेनाओं द्वारा लड़ा जाएगा।"
+    },
+    {
+      "src_lang": "eng_Latn",
+      "tgt_lang": "hin_Deva",
+      "src": "Across the United States of America, there are approximately 400,000 known cases of Multiple Sclerosis (MS), leaving it as the leading neurological disease in younger and middle aged adults.",
+      "tgt": "पूरे संयुक्त राज्य अमेरिका में, मल्टीपल स्केलेरोसिस (MS) के लगभग 400,000 ज्ञात मामले हैं, जो युवा और मध्यम आयु वर्ग के वयस्कों में प्रमुख न्यूरोलॉजिकल बीमारी है.",
+      "out_base": "संयुक्त राज्य अमेरिका में, मल्टीपल स्क्लेरोसिस (एमएस) के लगभग 400,000 ज्ञात मामले हैं, जिससे यह युवा और मध्य आयु वर्ग के वयस्कों में प्रमुख तंत्रिका रोग है।",
+      "out_adapter": "संयुक्त राज्य अमेरिका में, मल्टीपल स्क्लेरोसिस (एमएस) के लगभग 400,000 ज्ञात मामले हैं, जिससे यह युवा और मध्य आयु वर्ग के वयस्कों में प्रमुख तंत्रिका रोग है।"
+    },
+    {
+      "src_lang": "eng_Latn",
+      "tgt_lang": "hin_Deva",
+      "src": "The researchers suggested that, even though this is the tail of a young dinosaur, the sample shows adult plumage and not a chick's down.",
+      "tgt": "शोधकर्ताओं ने सुझाव दिया कि, भले ही यह किसी छोटे डायनासोर की पूंछ है, लेकिन नमूना वयस्क के पंख का लगता है ना कि किसी बच्चे का।",
+      "out_base": "शोधकर्ताओं ने सुझाव दिया कि, भले ही यह एक युवा डायनासोर की पूंछ है, लेकिन नमूना में वयस्क पंख दिखाई देते हैं, एक चिड़िया की नहीं।",
+      "out_adapter": "शोधकर्ताओं ने सुझाव दिया कि, भले ही यह एक युवा डायनासोर की पूंछ है, लेकिन नमूना में वयस्क पंख दिखाई देते हैं, एक चिड़िया की नहीं।"
+    },
+    {
+      "src_lang": "eng_Latn",
+      "tgt_lang": "hin_Deva",
+      "src": "People would bring sacrifices to the gods and the priests would try to attend to the needs of the gods through ceremonies and festivals.",
+      "tgt": "लोग देवताओं के लिए बलि लाते हैं और पुजारी आयोजनों और त्यौहारों में अपना समय देकर देवताओं की सेवा करते हैं.",
+      "out_base": "लोग देवताओं को बलिदान देते थे और पुजारी समारोहों और त्योहारों के माध्यम से देवताओं की जरूरतों की पूर्ति करने की कोशिश करते थे।",
+      "out_adapter": "लोग देवताओं को बलिदान देते थे और पुजारी समारोहों और त्योहारों के माध्यम से देवताओं की जरूरतों की पूर्ति करने की कोशिश करते थे।"
+    },
+    {
+      "src_lang": "eng_Latn",
+      "tgt_lang": "tel_Telu",
+      "src": "Skiing is a major travelling activity with many enthusiasts, occasionally known as \"ski bums,\" planning entire vacations around skiing at a particular location.",
+      "tgt": "\"స్కీయింగ్ అనేక మంది ఔత్సాహికులతో ఒక ప్రధాన ప్రయాణ కార్యక్రమం, దీనిని అప్పుడప్పుడు\"\" స్కీ బమ్స్\"\" అని పిలవబడుతుంది, ఒక నిర్ధిష్ట ప్రదేశంలో స్కీయింగ్ కోసం మొత్తం సెలవులను ప్లాన్ చేయడం.\"",
+      "out_base": "స్కీయింగ్ అనేది ఒక పెద్ద ప్రయాణ కార్యకలాపంగా ఉంది, అనేక మంది ఉత్సాహపరులు, కొన్నిసార్లు \"స్కీ బంస్\" గా పిలుస్తారు, ఒక నిర్దిష్ట ప్రదేశంలో స్కీయింగ్ చుట్టూ మొత్తం సెలవులను ప్లాన్ చేస్తారు.",
+      "out_adapter": "స్కీయింగ్ అనేది ఒక పెద్ద ప్రయాణ కార్యకలాపంగా ఉంది, అనేక మంది ఉత్సాహపరులు, కొన్నిసార్లు \"స్కీ బంస్\" గా పిలుస్తారు, ఒక నిర్దిష్ట ప్రదేశంలో స్కీయింగ్ చుట్టూ మొత్తం సెలవులను ప్లాన్ చేస్తారు."
+    },
+    {
+      "src_lang": "eng_Latn",
+      "tgt_lang": "tel_Telu",
+      "src": "The great majority of Hong Kong Island's urban development is densely packed on reclaimed land along the northern shore.",
+      "tgt": "హాంగ్ కాంగ్ ద్వీపం యొక్క అధిక భాగం పట్టణాభివృద్దిలో అధిక భాగం ఉత్తర తీరం వెంట మరలా పొందిన భూమిపై దట్టంగా విస్తరించి కలదు.",
+      "out_base": "హాంకాంగ్ ద్వీపం యొక్క పట్టణ అభివృద్ధిలో ఎక్కువ భాగం ఉత్తర తీరంలో తిరిగి పొందిన భూమిపై నిండి ఉంది.",
+      "out_adapter": "హాంకాంగ్ ద్వీపం యొక్క పట్టణ అభివృద్ధిలో ఎక్కువ భాగం ఉత్తర తీరంలో తిరిగి పొందిన భూమిపై నిండి ఉంది."
+    },
+    {
+      "src_lang": "eng_Latn",
+      "tgt_lang": "tel_Telu",
+      "src": "It also attacked anything that entered the water; even a giant dinosaur such as T. rex would be no match for it.",
+      "tgt": "అది నీటిలోకి వచ్చిన దేని పైన దాడి చేసింది;  T. rex వంటి ఒక పెద్ద డైనోసార్ కూడా దానికి సరిపోలదు.",
+      "out_base": "ఇది నీటిలోకి ప్రవేశించే ప్రతిదానిపై కూడా దాడి చేసింది; టి. రెక్స్ వంటి భారీ డైనోసార్ కూడా దానికి సరిపోదు.",
+      "out_adapter": "ఇది నీటిలోకి ప్రవేశించే ప్రతిదానిపై కూడా దాడి చేసింది; టి. రెక్స్ వంటి భారీ డైనోసార్ కూడా దానికి సరిపోదు."
+    },
+    {
+      "src_lang": "eng_Latn",
+      "tgt_lang": "tel_Telu",
+      "src": "Current senator and Argentine First Lady Cristina Fernandez de Kirchner announced her presidential candidacy yesterday evening in La Plata, a city 50 kilometers (31 miles) away from Buenos Aires.",
+      "tgt": "ప్రస్తుత సెనేటర్ మరియు అర్జెంటీనా ప్రథమ మహిళ క్రిస్టినా ఫెర్నాండెజ్ డి కిర్చ్నర్ నిన్న సాయంత్రం బ్యూనస్ ఎయిర్స్ నుండి 50 కిలోమీటర్ల (31 మైళ్ళు) దూరంలో ఉన్న లా ప్లాటాలో తన అధ్యక్ష అభ్యర్థిత్వాన్ని ప్రకటించారు.",
+      "out_base": "బ్యూనస్ ఐరెస్కు 50 కిలోమీటర్ల దూరంలో ఉన్న లా ప్లాటాలోని నగరంలో గత రాత్రి ప్రస్తుత సెనేటర్, అర్జెంటీనా ప్రథమ లేడీ క్రిస్టినా ఫెర్నాండెజ్ డి కిర్చ్నర్ అధ్యక్ష అభ్యర్థిత్వాన్ని",
+      "out_adapter": "బ్యూనస్ ఐరెస్కు 50 కిలోమీటర్ల దూరంలో ఉన్న లా ప్లాటాలోని నగరంలో గత రాత్రి ప్రస్తుత సెనేటర్, అర్జెంటీనా ప్రథమ లేడీ క్రిస్టినా ఫెర్నాండెజ్ డి కిర్చ్నర్ అధ్యక్ష అభ్యర్థిత్వాన్ని"
+    },
+    {
+      "src_lang": "eng_Latn",
+      "tgt_lang": "tel_Telu",
+      "src": "Beyond Wednesday's event, Carpanedo competed in two individual races at the Championships.",
+      "tgt": "బుధవారం జరిగిన ఈవెంట్‌కు ముందు, Carpanedo ఛాంపియన్‌షిప్‌లో రెండు వ్యక్తిగత రేసులలో పాల్గొన్నారు.",
+      "out_base": "బుధవారం జరిగిన ఈవెంట్కు మించి, కార్పనేడో ఛాంపియన్షిప్లో రెండు వ్యక్తిగత రేసులలో పోటీపడ్డారు.",
+      "out_adapter": "బుధవారం జరిగిన ఈవెంట్కు మించి, కార్పనేడో ఛాంపియన్షిప్లో రెండు వ్యక్తిగత రేసులలో పోటీపడ్డారు."
+    },
+    {
+      "src_lang": "eng_Latn",
+      "tgt_lang": "guj_Gujr",
+      "src": "Visibility may also be restricted by falling or blowing snow or by condensation or ice on vehicle windows.",
+      "tgt": "બરફવર્ષાથી અથવા ફૂંકાવાથી અથવા વાહનની બારીઓ પર બરફની જમાવટ દ્વારા પણ દૃશ્યતા અવરોધાઇ શકે છે.",
+      "out_base": "દૃશ્યતા પણ વાહન વિંડોઝ પર બરફ પડવાથી અથવા ફૂંકાવાથી અથવા કન્ડેન્સેશન અથવા બરફ દ્વારા મર્યાદિત થઈ શકે છે.",
+      "out_adapter": "દૃશ્યતા પણ વાહન વિંડોઝ પર બરફ પડવાથી અથવા ફૂંકાવાથી અથવા કન્ડેન્સેશન અથવા બરફ દ્વારા મર્યાદિત થઈ શકે છે."
+    },
+    {
+      "src_lang": "eng_Latn",
+      "tgt_lang": "guj_Gujr",
+      "src": "He was initially hospitalised in the James Paget Hospital in Great Yarmouth.",
+      "tgt": "શરૂઆતમાં તેમને ગ્રેટ યાર્માઉથની જેમ્સ પેજટ હોસ્પિટલમાં દાખલ કરવામાં આવ્યા હતા.",
+      "out_base": "તેમણે શરૂઆતમાં ગ્રેટ યારમાઉથમાં જેમ્સ પેગેટ હોસ્પિટલમાં દાખલ થયો હતો.",
+      "out_adapter": "તેમણે શરૂઆતમાં ગ્રેટ યારમાઉથમાં જેમ્સ પેગેટ હોસ્પિટલમાં દાખલ થયો હતો."
+    },
+    {
+      "src_lang": "eng_Latn",
+      "tgt_lang": "guj_Gujr",
+      "src": "The other nominations include Best Picture, Director, Cinematography, Costume Design, Film-editing, Original Score, Production Design, Sound Editing, Sound Mixing and Original Screenplay.",
+      "tgt": "અન્ય નોમિનેશનમાં બેસ્ટ પિક્ચર, ડાયરેક્ટર, સિનેમેટોગ્રાફી, કોસ્ચ્યુમ ડિઝાઇન, ફિલ્મ-એડિટિંગ, ઓરિજિનલ સ્કોર, પ્રોડક્શન ડિઝાઇન, સાઉન્ડ એડિટિંગ, સાઉન્ડ મિક્સિંગ અને ઓરિજિનલ સ્ક્રીનપ્લે શામેલ.",
+      "out_base": "અન્ય નોમિનેશન્સમાં શ્રેષ્ઠ ફિલ્મ, દિગ્દર્શક, સિનેમેટોગ્રાફી, કોસ્ચ્યુમ ડિઝાઇન, ફિલ્મ-સંપાદન, ઓરિજિનલ સ્કોર, પ્રોડક્શન ડિઝાઇન, સાઉન્ડ એડિટિંગ, સાઉન્ડ મિક્સિંગ અને ઓરિ",
+      "out_adapter": "અન્ય નોમિનેશન્સમાં શ્રેષ્ઠ ફિલ્મ, દિગ્દર્શક, સિનેમેટોગ્રાફી, કોસ્ચ્યુમ ડિઝાઇન, ફિલ્મ-સંપાદન, ઓરિજિનલ સ્કોર, પ્રોડક્શન ડિઝાઇન, સાઉન્ડ એડિટિંગ, સાઉન્ડ મિક્સિંગ અને ઓરિ"
+    },
+    {
+      "src_lang": "eng_Latn",
+      "tgt_lang": "guj_Gujr",
+      "src": "They are almost all sandy beaches with safe swimming, and most have shade provided by pohutukawa trees.",
+      "tgt": "તે બધા દરિયાકિનારાઓ લગભગ રેતાળ છે જેમાં તરવું સલામત  છે,  અને તેમાંથી મોટાભાગના કિનારાઓ પર પોંહુતુકાવા વૃક્ષોનો છાંયડો મળી રહે છે.",
+      "out_base": "તેઓ લગભગ તમામ સલામત સ્વિમિંગ સાથે રેતાળની દરિયાકિનારા છે, અને મોટાભાગના પોહુટુકાવા વૃક્ષો દ્વારા છાયા આપવામાં આવે છે.",
+      "out_adapter": "તેઓ લગભગ તમામ સલામત સ્વિમિંગ સાથે રેતાળની દરિયાકિનારા છે, અને મોટાભાગના પોહુટુકાવા વૃક્ષો દ્વારા છાયા આપવામાં આવે છે."
+    },
+    {
+      "src_lang": "eng_Latn",
+      "tgt_lang": "guj_Gujr",
+      "src": "In many other cities of Italy and in the rest of the world, particularly in Poland, similar setups were made, which were viewed by a great number of people.",
+      "tgt": "ઇટલીના બીજા ઘણાં શહેરોમાં અને બાકીના વિશ્વમાં, ખાસ કરીને પોલૅન્ડમાં, આ પ્રકારના સેટઅપ કરવામાં આવ્યા હતા, જેને મોટી સંખ્યામાં લોકોએ જોયાં.",
+      "out_base": "ઇટાલીના અન્ય ઘણા શહેરોમાં અને બાકીના વિશ્વમાં, ખાસ કરીને પોલેન્ડમાં, સમાન સેટઅપ કરવામાં આવ્યા હતા, જે મોટી સંખ્યામાં લોકોએ જોયા હતા.",
+      "out_adapter": "ઇટાલીના અન્ય ઘણા શહેરોમાં અને બાકીના વિશ્વમાં, ખાસ કરીને પોલેન્ડમાં, સમાન સેટઅપ કરવામાં આવ્યા હતા, જે મોટી સંખ્યામાં લોકોએ જોયા હતા."
+    },
+    {
+      "src_lang": "hin_Deva",
+      "tgt_lang": "eng_Latn",
+      "src": "दिखाए गए दृष्टिकोण हर कहीं उपलब्ध ज़्यादा विस्तृत जानकारी की तुलना में अक्सर सतही, सामान्य और अति-साधारण होते हैं.",
+      "tgt": "The views presented are often cursory, general and oversimplified compared to the more detailed information available elsewhere.",
+      "out_base": "The approaches shown are often superficial, general and super-normal, compared to the more detailed information available everywhere.",
+      "out_adapter": "The approaches shown are often superficial, general and super-normal, compared to the more detailed information available everywhere."
+    },
+    {
+      "src_lang": "hin_Deva",
+      "tgt_lang": "eng_Latn",
+      "src": "कथित तौर पर शामिल किए गए अन्य विषयों में यरुशलम की भविष्य की स्थिति शामिल है जो दोनों देशों और जॉर्डन घाटी समस्या के लिए पवित्र है.",
+      "tgt": "Other topics covered reportedly include the future state of Jerusalem which is sacred to both nations and the Jordan Valley issue.",
+      "out_base": "Other topics reportedly covered include the future status of Jerusalem which is sacred to both countries and the Jordan Valley problem.",
+      "out_adapter": "Other topics reportedly covered include the future status of Jerusalem which is sacred to both countries and the Jordan Valley problem."
+    },
+    {
+      "src_lang": "hin_Deva",
+      "tgt_lang": "eng_Latn",
+      "src": "तब से एडेकोया अपने बेटे की हत्या के आरोप में एडिनबर्ग शेरिफ कोर्ट में है।",
+      "tgt": "Adekoya has since been in Edinburgh Sheriff Court charged with murdering her son.",
+      "out_base": "Since then, Adeccoya has been in Edinburgh Sheriff Court charged with the murder of her son.",
+      "out_adapter": "Since then Adeccoya has been in Edinburgh Sheriff Court charged with the murder of her son."
+    },
+    {
+      "src_lang": "hin_Deva",
+      "tgt_lang": "eng_Latn",
+      "src": "प्रत्येक बिल्ली के पास एक ख़ास काम रहता है जो उसे दूसरों के साथ प्रतिस्पर्धा करने से रोकता है.",
+      "tgt": "The secret to their success is the concept of the niche, a special job each cat holds that keeps it from competing with others.",
+      "out_base": "Each cat has a specific task that prevents it from competing with others.",
+      "out_adapter": "Each cat has a specific task that prevents it from competing with others."
+    },
+    {
+      "src_lang": "hin_Deva",
+      "tgt_lang": "eng_Latn",
+      "src": "इस हफ्ते की शुरुआत में, एक पुलिस हेलीकॉप्टर दुर्घटना में तीन लोगों की मौत हो गई और तीन और घायल हो गए.",
+      "tgt": "Earlier this week, a police helicopter crash killed three people and wounded three more.",
+      "out_base": "Earlier this week, three people were killed and three others injured in a police helicopter crash.",
+      "out_adapter": "Earlier this week, three people were killed and three others injured in a police helicopter crash."
+    },
+    {
+      "src_lang": "tel_Telu",
+      "tgt_lang": "eng_Latn",
+      "src": "సాంకేతిక నిర్ణయాత్మకత అనే పదం ఆచరణలో ఉన్న అనేక ఆలోచనలు కలిగి ఉంటుంది, సాంకేతిక ముందంజ లేదా సాంకేతిక ఆవశ్యకత నుండి మానవ విధి అనేది శాస్త్రీయ చట్టాలు మరియు వాటి వ్యక్తీకరణ అనే అంతర్లీన తర్కం ద్వారా స్ఫూర్తి పొందింది అనే భావనను కలిగిస్తుంది.",
+      "tgt": "Technological determinism is a term that encompasses a wide range of ideas in practice, from technology-push or the technological imperative to a strict sense that human destiny is driven by an underlying logic associated with scientific laws and their manifestation in technology.",
+      "out_base": "The term technical determinism encompasses a number of concepts in practice, from technical advancement or technical necessity to the notion that human destiny is inspired by the inherent logic of scientific laws and their expression.",
+      "out_adapter": "The term technical determinism encompasses a number of concepts in practice, from technical advancement or technical necessity to the notion that human destiny is inspired by the inherent logic of scientific laws and their expression."
+    },
+    {
+      "src_lang": "tel_Telu",
+      "tgt_lang": "eng_Latn",
+      "src": "అలాగే, r మరియు rrలను వేరుగా ఉచ్ఛరించాలని గమనించండి: caro అంటే dear మరియు carro అంటే chariot.",
+      "tgt": "Also, make sure to pronounce r and rr differently: caro means dear, whereas carro means chariot.",
+      "out_base": "Also, note that r and rr are pronounced separately: caro means dear and carro means chariot.",
+      "out_adapter": "Also, note that r and rr are pronounced separately: caro means dear and carro means chariot."
+    },
+    {
+      "src_lang": "tel_Telu",
+      "tgt_lang": "eng_Latn",
+      "src": "ఈ అధికరణలను సవరించడానికి ముందు అన్ని రాష్ట్రాల నుంచి ఏకాభిప్రాయం అవసరం. కేంద్ర ప్రభుత్వం తమ ప్రతినిధులు తరచూ గైర్హాజరయ్యారు.",
+      "tgt": "The Articles required unanimous consent from all the states before they could be amended and states took the central government so lightly that their representatives were often absent.",
+      "out_base": "Consensus from all states is required before these provisions are amended.",
+      "out_adapter": "Consensus from all states is required before these provisions are amended."
+    },
+    {
+      "src_lang": "tel_Telu",
+      "tgt_lang": "eng_Latn",
+      "src": "పురాతన కాలం నుండి బంగారం, వెండి మరియు రాగి వంటి ప్రాథమిక రసాయన మూలకాల గురించి ప్రజలకు తెలుసు, ఎందుకంటే వీటిని ప్రకృతిలో సహజ  రూపంలో కనుగొనవచ్చు మరియు ఆదిమ సాధనాలతో తవ్వటం చాలా సులభంగా ఉంటుంది.",
+      "tgt": "People have known about basic chemical elements such as gold, silver, and copper from antiquity, as these can all be discovered in nature in native form and are relatively simple to mine with primitive tools.",
+      "out_base": "People have been aware of the basic chemical elements such as gold, silver and copper since ancient times, as they can be found in nature in their natural form and are much easier to dig with primitive tools.",
+      "out_adapter": "People have been aware of the basic chemical elements such as gold, silver and copper since ancient times, as they can be found in nature in their natural form and are much easier to dig with primitive tools."
+    },
+    {
+      "src_lang": "tel_Telu",
+      "tgt_lang": "eng_Latn",
+      "src": " స్లాలోమ్ ఆమె చేసిన మొదటిది, ఆమె తన మొదటి పరుగులో ఒక పూర్తిచేయలేదు అని  సాధించింది. ఆ రేసులో 116 మంది పోటీదారులలో 36 మందికి  అదే ఫలితం వచ్చింది.",
+      "tgt": "Her first was the Slalom, where she earned a Did Not Finish in her first run. 36 of the 116 competitors had the same result in that race.",
+      "out_base": "Slalom was her first, as she failed to finish a single run in her first race. 36 of the 116 competitors in that race had the same result.",
+      "out_adapter": "Slalom was her first, as she failed to finish a single run in her first race. 36 of the 116 competitors in that race had the same result."
+    },
+    {
+      "src_lang": "guj_Gujr",
+      "tgt_lang": "eng_Latn",
+      "src": "તેથી, આ વ્યાકરણ પ્રવેશિકા વાંચીને તમે પર્શિયન વ્યાકરણ વિશે ઘણું જાણી શકશો અને શબ્દસમૂહોને બહેતર રીતે સમજી શકશો.",
+      "tgt": "Therefore, reading this grammar primer would help you learn much about Persian grammar and understand phrases better.",
+      "out_base": "So, by reading this grammar guide, you will learn a lot about Persian grammar and better understand phrases.",
+      "out_adapter": "So, by reading this grammar guide, you will learn a lot about Persian grammar and better understand phrases."
+    },
+    {
+      "src_lang": "guj_Gujr",
+      "tgt_lang": "eng_Latn",
+      "src": "હડપ્પા અને મોહેંજો-દડો શહેરોમાં લગભગ દરેક ઘરમાં ફ્લશવાળું શૌચાલય હતું, જે વિકસિત ગટર પ્રણાલી સાથે જોડાયેલું હતું.",
+      "tgt": "The cities of Harappa and Mohenjo-daro had a flush toilet in almost every house, attached to a sophisticated sewage system.",
+      "out_base": "Almost every house in the towns of Hadappa and Mohenjo-Dado had a flush toilet, which was connected to an advanced sewage system.",
+      "out_adapter": "Almost every house in the towns of Hadappa and Mohenjo-Dado had a flush toilet, which was connected to an advanced sewage system."
+    },
+    {
+      "src_lang": "guj_Gujr",
+      "tgt_lang": "eng_Latn",
+      "src": "pH સ્તર પરીક્ષણ કરેલા રસાયણમાં હાઇડ્રોજન (pHમાંના H) આયનની સંખ્યા દ્વારા સૂચવાય છે.",
+      "tgt": "The pH level is indicated by the amount of Hydrogen (the H in pH) ions in the tested chemical.",
+      "out_base": "The pH level is indicated by the number of hydrogen (H) ions in the tested chemical.",
+      "out_adapter": "The pH level is indicated by the number of hydrogen (H) ions in the tested chemical."
+    },
+    {
+      "src_lang": "guj_Gujr",
+      "tgt_lang": "eng_Latn",
+      "src": "આ શહેર, ન્યિરાગોન્ગો જ્વાળામુખી ઉપર ચઢાણ તેમજ આફ્રિકામાં કેટલાક સસ્તા પર્વતીય ગોરિલા ટ્રેકિંગ માટેનો આધાર છે.",
+      "tgt": "The city is also the base to climb the Nyiragongo volcano along with some of the cheapest Mountain Gorilla tracking in Africa.",
+      "out_base": "The city is the base for the Nyragongo Volcano as well as some of the cheapest mountain gorilla tracking in Africa.",
+      "out_adapter": "The city is the base for the Nyragongo Volcano as well as some of the cheapest mountain gorilla tracking in Africa."
+    },
+    {
+      "src_lang": "guj_Gujr",
+      "tgt_lang": "eng_Latn",
+      "src": "રાજકીય વાટાઘાટો નિષ્ફ્ળ ગઈ હોવા છતાં પણ આ 2 ભાગો વચ્ચે આર્થિક જોડાણના સબંધો ફરીથી સ્થપાયા હતા.",
+      "tgt": "Economic links have been re-established between these two parts of Moldova despite the failure in political negotiations.",
+      "out_base": "Despite the failure of political negotiations, economic ties between the two parties were reestablished.",
+      "out_adapter": "Despite the failure of political negotiations, economic ties between the two parties were reestablished."
+    },
+    {
+      "src_lang": "hin_Deva",
+      "tgt_lang": "tel_Telu",
+      "src": "ब्रह्मांड की सभी वस्तुएँ पदार्थ से बनी हैं. सारे पदार्थ सूक्ष्तम कणों से बनें हैं, जिन्हें अणु कहा जाता है.",
+      "tgt": "విశ్వంలో ని ప్రతిదీ పదార్థంతో తయారు చేయబడింది. అన్ని పదార్థము కూడా పరమాణువులు అనే చిన్న కణాలతో తయారు చేయబడి ఉంటుంది.",
+      "out_base": "విశ్వంలో ఉన్న అన్ని వస్తువులు పదార్థం నుండి తయారవుతాయి. అన్ని పదార్థాలు అణువులని పిలువబడే సూక్ష్మ కణాల నుండి తయారవుతాయి.",
+      "out_adapter": "విశ్వంలో ఉన్న అన్ని వస్తువులు పదార్థం నుండి తయారవుతాయి. అన్ని పదార్థాలు అణువులని పిలువబడే సూక్ష్మ కణాల నుండి తయారవుతాయి."
+    },
+    {
+      "src_lang": "hin_Deva",
+      "tgt_lang": "tel_Telu",
+      "src": "सभ्यता शब्द लैटिन सिविलिस से आया है, जिसका अर्थ है नागरिक, लैटिन सिविस से संबंधित है, जिसका अर्थ है नागरिक, और सिवितास, जिसका अर्थ है शहर या शहर-राज्य, और वह एक तरह से समाज के आकार को भी परिभाषित करता है।",
+      "tgt": "‘నాగరికత’ అనే పదం లాటిన్ సివిలీస్ నుండి వచ్చింది, ఇది లాటిన్ సివిలకు సంబంధించినది, దీనికి అర్థం పౌరుడు మరియు సివిటస్ అంటే నగరం లేదా నగర-రాష్ట్రం మరియు ఇది సమాజం యొక్క సైజును కూడా కొంతవరకు నిర్వచించవచ్చు.",
+      "out_base": "నాగరికత అనే పదం లాటిన్ సివిలిస్ నుండి వచ్చింది, అంటే పౌరుడు, లాటిన్ సివిస్, అంటే పౌరుడు, మరియు సివిటాస్, అంటే నగరం లేదా నగరం-రాష్ట్రం, మరియు ఇది ఒక విధంగా సమాజం యొక్క ఆకారాన్ని కూడా నిర్వచిస్తుంది",
+      "out_adapter": "నాగరికత అనే పదం లాటిన్ సివిలిస్ నుండి వచ్చింది, అంటే పౌరుడు, లాటిన్ సివిస్, అంటే పౌరుడు, మరియు సివిటాస్, అంటే నగరం లేదా నగరం-రాష్ట్రం, మరియు ఇది ఒక విధంగా సమాజం యొక్క ఆకారాన్ని కూడా నిర్వచిస్తుంది"
+    },
+    {
+      "src_lang": "hin_Deva",
+      "tgt_lang": "tel_Telu",
+      "src": "वे गुण जो किसी उप-संस्कृति को अलग बनाते हैं, जैसे कि भाषा, सौंदर्य, धर्म, राजनीति, यौन, भूगोल या कई सारे कारकों का मिश्रण हो सकते हैं.",
+      "tgt": "ఉపసంస్కృతిని వైవిధ్యంగా నిర్ధారించే  లక్షణాలు  భాషా, సౌందర్య, మత, రాజకీయ, లైంగిక, భౌగోళికపరంగా  లేదా అంశాల  మిళితం  కావచ్చు.",
+      "out_base": "భాష, అందం, మతం, రాజకీయాలు, లైంగికత, భౌగోళికం, లేదా అనేక ఇతర కారకాల మిశ్రమం వంటి ఉపసంస్కృతిని వేరుచేసే లక్షణాలు ఉండవచ్చు.",
+      "out_adapter": "భాష, అందం, మతం, రాజకీయాలు, లైంగికత, భౌగోళికం, లేదా అనేక ఇతర కారకాల మిశ్రమం వంటి ఉపసంస్కృతిని వేరుచేసే లక్షణాలు ఉండవచ్చు."
+    },
+    {
+      "src_lang": "hin_Deva",
+      "tgt_lang": "tel_Telu",
+      "src": "औसीलट छोटे जानवरों को खाना पसंद करते हैं। यदि वे पकड़ सकें, तो वे बंदरों, साँपों, कृन्तकों और पक्षियों को पकड़ लेंगे। लगभग सभी जानवर जो औसीलट का शिकार होते हैं, इनसे बहुत छोटे होते हैं।",
+      "tgt": "ఒసేలట్స్ చిన్న జంతువులను తినడానికి ఇష్టపడతాయి. అవి వీలైతే  కోతులను, పాములను, ఎలుకలను, పక్షులను పట్టుకుంటాయి. ఒసేలాట్ వేటాడే జంతువులన్నీ దాదాపు దాని కంటే చాలా చిన్నవిగా ఉంటాయి.",
+      "out_base": "ఆసులట్ చిన్న జంతువులను తినడం ఇష్టపడతాడు. వారు పట్టుకోగలిగితే, వారు కోతులు, పాములు, ఎలుకలు మరియు పక్షులను పట్టుకుంటారు. ఆసులట్ యొక్క బాధితులందరూ చాలా చిన్నవారు.",
+      "out_adapter": "ఆసులట్ చిన్న జంతువులను తినడం ఇష్టపడతాడు. వారు పట్టుకోగలిగితే, వారు కోతులు, పాములు, ఎలుకలు మరియు పక్షులను పట్టుకుంటారు. ఆసులట్ యొక్క బాధితులందరూ చాలా చిన్నవారు."
+    },
+    {
+      "src_lang": "hin_Deva",
+      "tgt_lang": "tel_Telu",
+      "src": "तीसरी शताब्दी ईसा पूर्व में मिस्रियों द्वारा निर्मित, ग्रेट पिरामिड मृत फिरौन का सम्मान करने के लिए निर्मित कई बड़ी पिरामिड संरचनाओं में से एक है।",
+      "tgt": "మూడవ శతాబ్దం బిసిఇలో  ఈజిప్షియన్లు నిర్మించిన గ్రేట్ పిరమిడ్ మరణించిన ఫరో గౌరవార్థం నిర్మించిన అనేక పెద్ద పిరమిడ్ నిర్మాణాలలో ఒకటి.",
+      "out_base": "మూడవ శతాబ్దంలో ఈజిప్టు ప్రజలు నిర్మించిన గ్రేట్ పిరమిడ్, మరణించిన ఫారోను గౌరవించటానికి నిర్మించిన అనేక పెద్ద పిరమిడ్ నిర్మాణాలలో ఒకటి.",
+      "out_adapter": "మూడవ శతాబ్దంలో ఈజిప్టు ప్రజలు నిర్మించిన గ్రేట్ పిరమిడ్, మరణించిన ఫారోను గౌరవించటానికి నిర్మించిన అనేక పెద్ద పిరమిడ్ నిర్మాణాలలో ఒకటి."
+    },
+    {
+      "src_lang": "tel_Telu",
+      "tgt_lang": "hin_Deva",
+      "src": "\"వ్యాఖ్య అడిగినప్పుడు, మిల్లెర్ \"\"వినే సమయంలో మైక్ చాలా మాట్లాడుతుంది...నేను సిద్ధపడుతున్నాను కాబట్టి అతను చెప్పేది నేను నిజంగా వినలేదు\"\" అని అన్నాడు.\"",
+      "tgt": "जब टिप्पणी के लिए कहा गया, तो मिलर ने कहा, “माइक सुनते समय बहुत सारी बातें करता है ... मैं तैयार हो रहा था इसलिए वह जो कह रहा था मैं वास्तव में उसे सुन नहीं रहा था”.",
+      "out_base": "\"एक टिप्पणी के लिए कहा गया, मिलर ने कहा \"\"मैं वास्तव में नहीं सुनता कि वह क्या कह रहा है क्योंकि वह सुनता है ... माइक बहुत बोलता है।\"",
+      "out_adapter": "\"एक टिप्पणी के लिए कहा गया, मिलर ने कहा \"\"मैं वास्तव में नहीं सुनता कि वह क्या कह रहा है क्योंकि वह सुनता है ... माइक बहुत बोलता है।\""
+    },
+    {
+      "src_lang": "tel_Telu",
+      "tgt_lang": "hin_Deva",
+      "src": "జీవనాధార వ్యవసాయం సాధారణంగా తరచుగా సేంద్రీయంగా ఉంటుంది, పంట మార్పిడితో సహా దాచిన విత్తనాలని ప్రాంతానికి  లేదా ఇతర సాధారణ టెక్నిక్ లతో  ఎక్కువ దిగుబడి కోసం ఉపయోగించే వ్యవస్థ.",
+      "tgt": "जीविका आधारित खेती एक आसान, अक्सर जैविक, प्रणाली है जिसमें ज़्यादा से ज़्यादा फ़सल लेने के लिए स्थानीय भौगोलिक इलाके के सहेजे गए बीज को फ़सल चक्र या दूसरी अपेक्षाकृत आसान तकनीकों का इस्तेमाल किया जाता है.",
+      "out_base": "आजीविका खेती आमतौर पर अक्सर जैविक होती है, एक प्रणाली जो छिपे हुए बीज को क्षेत्र में या अन्य सामान्य तकनीकों के साथ अधिक उपज के लिए उपयोग करती है, जिसमें फसल प्रत्यारोपण भी शामिल है।",
+      "out_adapter": "आजीविका खेती आमतौर पर अक्सर जैविक होती है, एक प्रणाली जो छिपे हुए बीज को क्षेत्र में या अन्य सामान्य तकनीकों के साथ अधिक उपज के लिए उपयोग करती है, जिसमें फसल प्रत्यारोपण भी शामिल है।"
+    },
+    {
+      "src_lang": "tel_Telu",
+      "tgt_lang": "hin_Deva",
+      "src": "ఎత్తైన అక్షాంశాల వద్ద లేదా పర్వత మార్గాలలో ప్రయాణించే ఎవరైనా హిమపాతము, మంచు లేదా గడ్డకట్టించే ఉష్ణోగ్రత గురించి అలోచించి తమ ప్రయాణానాలను ప్లాన్ చేసుకోవాలి.",
+      "tgt": "जो भी ऊँचाई या पहाड़ी दर्रे पर गाड़ी चलाने जा रहा है, उसे हिम, बर्फ या ठंड के तापमान की संभावना के विचार को मन में रखना चाहिए।",
+      "out_base": "जो कोई भी ऊंचाइयों पर या पहाड़ी मार्गों पर यात्रा करता है, उसे अपने यात्रा के लिए हिमपात, बर्फ या ठंढ के तापमान के बारे में सोचकर योजना बनानी चाहिए।",
+      "out_adapter": "जो कोई भी ऊंचाइयों पर या पहाड़ी मार्गों पर यात्रा करता है, उसे अपने यात्रा के लिए हिमपात, बर्फ या ठंढ के तापमान के बारे में सोचकर योजना बनानी चाहिए।"
+    },
+    {
+      "src_lang": "tel_Telu",
+      "tgt_lang": "hin_Deva",
+      "src": "కోతల కోసం ఆయన ఒక సంఖ్యను అనుకోలేదు, అవి చైనా ఆర్ధిక ఉత్పత్తి ఆధారంగా తయారు చేయబడతాయి.",
+      "tgt": "यह कहते हुए कि वे चीन के आर्थिक उत्पादन के आधार पर बनाए जाएँगे, उन्होंने कटौती के लिए कोई आँकड़ा निर्धारित नहीं किया.",
+      "out_base": "उन्होंने कहा कि उन्होंने एक संख्या के लिए नहीं सोचा था, क्योंकि वे चीन के आर्थिक उत्पादन के आधार पर बनाए जाते हैं।",
+      "out_adapter": "उन्होंने कहा कि उन्होंने एक संख्या के लिए नहीं सोचा था, क्योंकि वे चीन के आर्थिक उत्पादन के आधार पर बनाए जाते हैं।"
+    },
+    {
+      "src_lang": "tel_Telu",
+      "tgt_lang": "hin_Deva",
+      "src": "అన్ని సౌత్ ఆఫ్రికన్ నేషనల్ పార్కుల వలె, పార్కు కు రోజువారీ సంరక్షణ మరియు ప్రవేశ రుసుములు ఉన్నాయి.",
+      "tgt": "सभी दक्षिण अफ्रीकी राष्ट्रीय उद्यानों के साथ ही पार्क में दैनिक संरक्षण और प्रवेश के लिए शुल्क लगता हैं।",
+      "out_base": "सभी दक्षिण अफ्रीकी राष्ट्रीय उद्यानों की तरह, पार्क में दैनिक रखरखाव और प्रवेश शुल्क है।",
+      "out_adapter": "सभी दक्षिण अफ्रीकी राष्ट्रीय उद्यानों की तरह, पार्क में दैनिक रखरखाव और प्रवेश शुल्क है।"
+    }
+  ]
+}

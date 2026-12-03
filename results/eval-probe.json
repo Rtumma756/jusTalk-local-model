@@ -1,0 +1,153 @@
+{
+  "report": {
+    "eval_file": "training/data/probe.jsonl",
+    "rows": 18,
+    "runs": {}
+  },
+  "rows": [
+    {
+      "src_lang": "eng_Latn",
+      "tgt_lang": "tel_Telu",
+      "src": "Good morning, how are you? The meeting starts at ten o'clock.",
+      "tgt": "",
+      "out_base": "గుడ్ మార్నింగ్, మీరు ఎలా ఉన్నారు? సమావేశం పది గంటల ప్రారంభమవుతుంది.",
+      "out_adapter": "గుడ్ మార్నింగ్, మీరు ఎలా ఉన్నారు? సమావేశం పది గంటల ప్రారంభమవుతుంది."
+    },
+    {
+      "src_lang": "eng_Latn",
+      "tgt_lang": "tel_Telu",
+      "src": "Please send me the report by tomorrow evening, and let me know if anything is missing.",
+      "tgt": "",
+      "out_base": "రేపు సాయంత్రం నాకైనా నివేదిక పంపండి. ఏదైనా తప్పిపోయినట్లయితే నాకు తెలియజేయండి.",
+      "out_adapter": "రేపు సాయంత్రం నాకైనా నివేదిక పంపండి. ఏదైనా తప్పిపోయినట్లయితే నాకు తెలియజేయండి."
+    },
+    {
+      "src_lang": "eng_Latn",
+      "tgt_lang": "hin_Deva",
+      "src": "Good morning, how are you? The meeting starts at ten o'clock.",
+      "tgt": "",
+      "out_base": "सुबह की सैर, आप कैसे हैं? बैठक दस बजे शुरू होती है।",
+      "out_adapter": "सुबह की सैर, आप कैसे हैं? बैठक दस बजे शुरू होती है।"
+    },
+    {
+      "src_lang": "eng_Latn",
+      "tgt_lang": "hin_Deva",
+      "src": "Please send me the report by tomorrow evening, and let me know if anything is missing.",
+      "tgt": "",
+      "out_base": "कृपया मुझे कल शाम तक रिपोर्ट भेजें, और मुझे बताएं कि क्या कुछ गायब है।",
+      "out_adapter": "कृपया मुझे कल शाम तक रिपोर्ट भेजें, और मुझे बताएं कि क्या कुछ गायब है।"
+    },
+    {
+      "src_lang": "eng_Latn",
+      "tgt_lang": "guj_Gujr",
+      "src": "Good morning, how are you? The meeting starts at ten o'clock.",
+      "tgt": "",
+      "out_base": "સુપ્રભાત, તમે કેવી રીતે છો? મીટિંગ 10 વાગ્યે શરૂ થાય છે.",
+      "out_adapter": "સુપ્રભાત, તમે કેવી રીતે છો? મીટિંગ 10 વાગ્યે શરૂ થાય છે."
+    },
+    {
+      "src_lang": "eng_Latn",
+      "tgt_lang": "guj_Gujr",
+      "src": "Please send me the report by tomorrow evening, and let me know if anything is missing.",
+      "tgt": "",
+      "out_base": "કૃપા કરીને મને આવતીકાલે સાંજે રિપોર્ટ મોકલો, અને મને જણાવો કે જો કંઇ ખૂટે છે.",
+      "out_adapter": "કૃપા કરીને મને આવતીકાલે સાંજે રિપોર્ટ મોકલો, અને મને જણાવો કે જો કંઇ ખૂટે છે."
+    },
+    {
+      "src_lang": "tel_Telu",
+      "tgt_lang": "eng_Latn",
+      "src": "నమస్కారం, మీరు ఎలా ఉన్నారు? సమావేశం పది గంటలకు ప్రారంభమవుతుంది.",
+      "tgt": "",
+      "out_base": "Hello, how are you? The meeting starts at ten.",
+      "out_adapter": "Hello, how are you? The meeting starts at ten."
+    },
+    {
+      "src_lang": "tel_Telu",
+      "tgt_lang": "eng_Latn",
+      "src": "దయచేసి నాకు రేపు సాయంత్రం లోపు నివేదిక పంపండి.",
+      "tgt": "",
+      "out_base": "Please send me a report by tomorrow evening.",
+      "out_adapter": "Please send me a report by tomorrow evening."
+    },
+    {
+      "src_lang": "hin_Deva",
+      "tgt_lang": "eng_Latn",
+      "src": "नमस्ते, आप कैसे हैं? बैठक दस बजे शुरू होगी।",
+      "tgt": "",
+      "out_base": "Hello, how are you? The meeting will start at ten.",
+      "out_adapter": "Hello, how are you? The meeting will start at ten."
+    },
+    {
+      "src_lang": "hin_Deva",
+      "tgt_lang": "eng_Latn",
+      "src": "कृपया मुझे कल शाम तक रिपोर्ट भेज दीजिए।",
+      "tgt": "",
+      "out_base": "Please send me the report by tomorrow evening.",
+      "out_adapter": "Please send me the report by tomorrow evening."
+    },
+    {
+      "src_lang": "guj_Gujr",
+      "tgt_lang": "eng_Latn",
+      "src": "નમસ્તે, તમે કેમ છો? મીટિંગ દસ વાગ્યે શરૂ થશે.",
+      "tgt": "",
+      "out_base": "Hello, why are you? The meeting will start at ten.",
+      "out_adapter": "Hello, why are you? The meeting will start at ten."
+    },
+    {
+      "src_lang": "guj_Gujr",
+      "tgt_lang": "eng_Latn",
+      "src": "કૃપા કરીને મને આવતીકાલે સાંજ સુધીમાં રિપોર્ટ મોકલો.",
+      "tgt": "",
+      "out_base": "Please send me a report by tomorrow evening.",
+      "out_adapter": "Please send me a report by tomorrow evening."
+    },
+    {
+      "src_lang": "hin_Deva",
+      "tgt_lang": "tel_Telu",
+      "src": "नमस्ते, आप कैसे हैं? बैठक दस बजे शुरू होगी।",
+      "tgt": "",
+      "out_base": "హలో, మీరు ఎలా ఉన్నారు? సమావేశం పది గంటలకు ప్రారంభమవుతుంది.",
+      "out_adapter": "హలో, మీరు ఎలా ఉన్నారు? సమావేశం పది గంటలకు ప్రారంభమవుతుంది."
+    },
+    {
+      "src_lang": "hin_Deva",
+      "tgt_lang": "tel_Telu",
+      "src": "कृपया मुझे कल शाम तक रिपोर्ट भेज दीजिए।",
+      "tgt": "",
+      "out_base": "రేపు సాయంత్రం నా నివేదికను నాకు పంపండి.",
+      "out_adapter": "రేపు సాయంత్రం నా నివేదికను నాకు పంపండి."
+    },
+    {
+      "src_lang": "tel_Telu",
+      "tgt_lang": "hin_Deva",
+      "src": "నమస్కారం, మీరు ఎలా ఉన్నారు? సమావేశం పది గంటలకు ప్రారంభమవుతుంది.",
+      "tgt": "",
+      "out_base": "नमस्कार, आप कैसे हैं? बैठक दस बजे शुरू होगी।",
+      "out_adapter": "नमस्कार, आप कैसे हैं? बैठक दस बजे शुरू होगी।"
+    },
+    {
+      "src_lang": "tel_Telu",
+      "tgt_lang": "hin_Deva",
+      "src": "దయచేసి నాకు రేపు సాయంత్రం లోపు నివేదిక పంపండి.",
+      "tgt": "",
+      "out_base": "कृपया मुझे कल शाम तक रिपोर्ट भेजें।",
+      "out_adapter": "कृपया मुझे कल शाम तक रिपोर्ट भेजें।"
+    },
+    {
+      "src_lang": "eng_Latn",
+      "tgt_lang": "hin_Deva",
+      "src": "Meeting kal hai, please join on time.",
+      "tgt": "",
+      "out_base": "कल हैई से मिलना, कृपया समय पर शामिल हों।",
+      "out_adapter": "कल हैई से मिलना, कृपया समय पर शामिल हों।"
+    },
+    {
+      "src_lang": "eng_Latn",
+      "tgt_lang": "tel_Telu",
+      "src": "Meeting kal hai, please join on time.",
+      "tgt": "",
+      "out_base": "కల హే, దయచేసి సమయానికి చేరండి.",
+      "out_adapter": "కల హే, దయచేసి సమయానికి చేరండి."
+    }
+  ]
+}

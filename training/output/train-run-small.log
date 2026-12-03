@@ -1,0 +1,17 @@
+threads=4 device=cpu
+train rows: 120
+by direction: {('eng_Latn', 'hin_Deva'): 14, ('eng_Latn', 'guj_Gujr'): 11, ('hin_Deva', 'tel_Telu'): 18, ('guj_Gujr', 'eng_Latn'): 15, ('hin_Deva', 'eng_Latn'): 13, ('tel_Telu', 'hin_Deva'): 13, ('eng_Latn', 'tel_Telu'): 20, ('tel_Telu', 'eng_Latn'): 16}
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/512 [00:00<?, ?it/s]Loading weights: 100%|██████████| 512/512 [00:00<00:00, 31135.13it/s]
+/home/hatch/workspace/jusTalk-local-model/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3206: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+trainable params: 1,179,648 || all params: 616,253,440 || trainable%: 0.1914
+tokenize:   0%|          | 0/120 [00:00<?, ? examples/s]tokenize: 100%|██████████| 120/120 [00:00<00:00, 1194.67 examples/s]tokenize: 100%|██████████| 120/120 [00:00<00:00, 1165.37 examples/s]
+  0%|          | 0/15 [00:00<?, ?it/s]/home/hatch/workspace/jusTalk-local-model/.venv/lib/python3.12/site-packages/torch/utils/data/dataloader.py:759: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  super().__init__(loader)
+  7%|▋         | 1/15 [01:33<21:45, 93.23s/it] 13%|█▎        | 2/15 [02:44<17:25, 80.39s/it] 20%|██        | 3/15 [04:09<16:30, 82.54s/it] 27%|██▋       | 4/15 [06:27<19:05, 104.16s/it] 33%|███▎      | 5/15 [08:43<19:18, 115.82s/it] 40%|████      | 6/15 [09:59<15:20, 102.29s/it] 47%|████▋     | 7/15 [10:28<10:25, 78.19s/it]  53%|█████▎    | 8/15 [11:06<07:39, 65.65s/it] 60%|██████    | 9/15 [12:12<06:32, 65.49s/it] 67%|██████▋   | 10/15 [14:11<06:49, 82.00s/it]                                               {'loss': '8.897', 'grad_norm': '0.3559', 'learning_rate': '8e-05', 'epoch': '0.6667'}
+ 67%|██████▋   | 10/15 [14:11<06:49, 82.00s/it] 73%|███████▎  | 11/15 [15:25<05:18, 79.60s/it] 80%|████████  | 12/15 [17:05<04:17, 85.86s/it] 87%|████████▋ | 13/15 [17:50<02:26, 73.44s/it] 93%|█████████▎| 14/15 [18:41<01:06, 66.63s/it]100%|██████████| 15/15 [20:25<00:00, 77.89s/it]                                               {'train_runtime': '1228', 'train_samples_per_second': '0.098', 'train_steps_per_second': '0.012', 'train_loss': '8.587', 'epoch': '1'}
+100%|██████████| 15/15 [20:27<00:00, 77.89s/it]100%|██████████| 15/15 [20:27<00:00, 81.84s/it]
+train done in 20.5 min; loss=8.5866
+adapter saved -> training/output/lora-cpu-small

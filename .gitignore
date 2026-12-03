@@ -1,4 +1,10 @@
 node_modules/
 .cache/
+.venv/
 results/audio/*.mp3
+training/data/flores200_dataset/
+training/data/flores200.tar.gz
 .DS_Store
+
+__pycache__/
+*.pyc

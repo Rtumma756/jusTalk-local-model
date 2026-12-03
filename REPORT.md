@@ -93,9 +93,49 @@ Bigger Whisper ≠ better here. Local STT needs either whisper-small/medium (unt
 - **For live calls:** a phone/desktop with WebGPU (NLLB ~0.5–1 s/turn claimed, needs verification on a real phone) **plus** a fixed STT story for te/hi/gu. Without both, it stays a text fallback.
 - **Server path:** a GPU box (16 GB VRAM for SeamlessM4T-large) or a Mac with Apple Silicon + MPS.
 
+## Training track — what happened (Dec 3, 2026)
+
+A LoRA fine-tune pipeline was built (`training/`, see `training/TRAINING.md`):
+base `facebook/nllb-200-distilled-600M`, LoRA r=8 on `q_proj`/`v_proj`
+(1,179,648 trainable params, 0.19%), data = 6,346 pairs (Samanantar 800/dir × 6
+en↔hi/te/gu + FLORES-200 dev 773 hi↔te), eval = FLORES-200 devtest (800 rows)
++ the 18 probe sentences.
+
+**The honest headline: CPU training of this model is not realistic, and the
+small run that did complete changed nothing measurable.**
+
+- **Step cost (measured): ~65–115 s per optimizer step** (batch 2 × accum 4) on
+  4 shared CPU cores, fp32 + gradient checkpointing. The 960-example run
+  (120 steps) extrapolates to **~3.7 h**; the full 5,800-example run to
+  **~22 h on CPU**. A T4 GPU does the same epoch in < 2 h (published precedent).
+- **First attempt (960 examples) was killed by a runtime restart at ~48 min**
+  with no adapter saved (no checkpoint had been reached yet — `save_steps=30`
+  had not fired). The retry run added step checkpoints so an interrupted run
+  still leaves a usable adapter.
+- **Completed run: 120 examples, 15 optimizer steps, lr 2e-4, 20.5 min.**
+  Final loss 8.59 (from 8.90 at step 10 — barely moved, as expected for 15
+  steps). Adapter: `training/output/lora-cpu-small/` (4.7 MB safetensors).
+- **Before/after on the 18 probe sentences: 18/18 IDENTICAL.** The adapter
+  did not fix — or change — anything, including the two known errors
+  ("morning walk", "why are you") and the code-mixed garbling. That is the
+  expected outcome for 15 steps on 120 general-domain pairs, and it is reported
+  as a null result, not a win.
+- **Flores devtest (5/direction, 40 rows), base vs adapter:** base chrF 53.59 /
+  BLEU 24.38 vs adapter chrF 53.87 / BLEU 24.62 — delta **+0.28 chrF, +0.24
+  BLEU (noise at n=40)**; only 2/40 outputs differ at all (both en→hi, the one
+  direction that moved: chrF 49.29 → 51.46). No measurable improvement.
+- **Torch vs ONNX cross-check:** the torch base reproduces the ONNX bench
+  outputs almost exactly (same errors), confirming the two runtimes agree.
+
+**What this means:** the pipeline is proven end-to-end (data → train →
+adapter → eval) and ready for a GPU run, but no CPU run at this scale will
+produce a better model. A real fine-tune needs a T4 (free Colab/Kaggle) and
+50k+ pairs. Even then, LoRA on general data will not fix greetings or
+code-mixing — that needs targeted data that does not exist publicly yet.
+
 ## Recommendation
 
 1. **Keep as standalone** (`jusTalk-local-model`, demo + benchmarks). Do not wire into JusTalk's live calls.
 2. **Useful now as:** offline typed-text translation when Gemini and Groq are both down — the no-cap promise holds, and text quality on clean sentences is good.
-3. **If pursued further, in order:** (a) measure NLLB on a real phone with WebGPU — if it lands under ~1.5 s/turn, latency is solved; (b) fix STT — test whisper-small and/or an Indic ASR (AI4Bharat) and add romanized→native-script normalisation; (c) test Piper TTS for te/gu voices server-side, or accept phone voices; (d) re-test code-mixed input against any new engine.
+3. **If pursued further, in order:** (a) measure NLLB on a real phone with WebGPU — if it lands under ~1.5 s/turn, latency is solved; (b) fix STT — test whisper-small and/or an Indic ASR (AI4Bharat) and add romanized→native-script normalisation; (c) test Piper TTS for te/gu voices server-side, or accept phone voices; (d) re-test code-mixed input against any new engine; (e) for training: run the full 5,800-pair LoRA on a free T4 GPU, then judge by the Flores + probe deltas — do not spend more CPU hours on it.
 4. **Drop** the SeamlessM4T server path unless a GPU appears — CPU cannot do it in real time.
