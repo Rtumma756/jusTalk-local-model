@@ -1,0 +1,51 @@
+{
+  "cycle": 1,
+  "rule": "targeted pairs <= 20% of any training mix",
+  "general": {
+    "file": "training/data/train.jsonl",
+    "rows": 6346,
+    "note": "5,800 Samanantar + 546 FLORES hi<->te"
+  },
+  "targeted": {
+    "greetings": {
+      "file": "training/data/synthetic_greetings.jsonl",
+      "rows": 720
+    },
+    "codemix": {
+      "file": "training/data/synthetic_codemix.jsonl",
+      "rows": 1070,
+      "by_source": {
+        "synthetic-codemix-inject-en": 111,
+        "synthetic-codemix-inject-indic": 59,
+        "synthetic-codemix-slot": 540,
+        "synthetic-codemix-template": 360
+      }
+    },
+    "total": 1790
+  },
+  "mixes": {
+    "topup": {
+      "file": "training/data/mix-cycle1-topup.jsonl",
+      "general_rows": 6346,
+      "targeted_rows": 1586,
+      "targeted_greetings": 720,
+      "targeted_codemix": 866,
+      "total_rows": 7932,
+      "targeted_share": 0.1999,
+      "held_back_codemix_for_medium_run": 204,
+      "status": "built, awaiting user spot-check approval",
+      "config": "LoRA r=16, lr 2e-4, 1 epoch (per SYNTHETIC-DATA.md)"
+    },
+    "medium": {
+      "general_rows": 50000,
+      "targeted_rows": 1790,
+      "targeted_share": 0.0346,
+      "status": "definition only — 50k general set not yet built (prepare_data.py PER_DIR raise needed)",
+      "config": "LoRA r=16, lr 2e-4, 1 epoch"
+    }
+  },
+  "groq_expansion": {
+    "status": "BLOCKED — no Groq API key reachable. Vercel holds GROQ_API_KEY as a write-only Secret (not readable via tooling); no key in env, no HF token. Needs a free Groq key (console.groq.com) to run training/synthetic/expand_groq.py, which does not exist yet.",
+    "effect": "template bank (720) and hand-written + injected code-mixed pairs (1,070) are built without any LLM. Groq 5-10x paraphrase expansion is pending the key."
+  }
+}
