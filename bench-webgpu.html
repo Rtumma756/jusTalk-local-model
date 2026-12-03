@@ -23,6 +23,7 @@
 times it. The bar for live calls is <b>median under 3 s per turn</b>. If WebGPU
 is not available on this phone, it says so instead of silently falling back to CPU.</p>
 <button id="run">Run bench</button>
+<button id="copy" hidden>Copy results</button>
 <div id="summary"></div>
 <div id="log">Not run yet.</div>
 <script type="module">
@@ -47,7 +48,18 @@ const CODE_MIXED = [
 
 const logEl = document.getElementById('log');
 const sumEl = document.getElementById('summary');
-const log = (s) => { logEl.textContent += (logEl.textContent === 'Not run yet.' ? '' : '') + s + '\n'; };
+const copyBtn = document.getElementById('copy');
+const log = (s) => { logEl.textContent += s + '\n'; };
+copyBtn.onclick = async () => {
+  const text = (sumEl.innerText ? sumEl.innerText + '\n' : '') + logEl.textContent;
+  try {
+    await navigator.clipboard.writeText(text);
+    copyBtn.textContent = 'Copied — paste it back to Muse';
+    setTimeout(() => { copyBtn.textContent = 'Copy results'; }, 3000);
+  } catch {
+    copyBtn.textContent = 'Copy failed — screenshot the log instead';
+  }
+};
 
 document.getElementById('run').onclick = async (e) => {
   e.target.disabled = true;
@@ -91,9 +103,12 @@ document.getElementById('run').onclick = async (e) => {
     const pass = median < 3000;
     sumEl.innerHTML = `<div class="big ${pass ? 'pass' : 'fail'}">${pass ? 'PASS' : 'FAIL'} — median ${median}ms, p95 ${p95}ms, mean ${mean}ms, min ${lats[0]}ms, max ${lats[lats.length - 1]}ms (${lats.length} turns, WebGPU)</div>`
       + `<p>Bar for live calls: median under 3,000 ms. CPU on desktop was 5,600 ms median.</p>`;
+    copyBtn.hidden = false;
   } catch (err) {
     log('ERROR: ' + (err && err.message ? err.message : err));
     sumEl.innerHTML = '<div class="big fail">Bench failed — see log</div>';
+    copyBtn.hidden = false;
+    e.target.disabled = false; // let the user retry without reloading
   }
 };
 </script>
