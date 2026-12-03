@@ -1,9 +1,29 @@
 # Targeted data plan — greetings + code-mixing (only if the full-run eval is noise)
 
-**Status: plan only, NOT launched.** This is the next lever if the 5,800-pair
-Colab run does not move the probe errors or chrF (see TRAINING.md: a general
-LoRA is not a targeted fix for greetings or code-mixing — the data for those
-does not exist publicly, so it has to be made).
+**Status: CYCLE 1 BUILT Dec 3, 2026 — NOT trained, awaiting user spot-check.**
+The 5,800-pair Colab run changed nothing (chrF −0.25, probe errors
+unchanged), so cycle 1 was built as planned. Counts below are actuals from
+`training/synthetic/build_synthetic.py`; nothing here has been trained on.
+
+## Cycle 1 — what exists now
+
+| Set | File | Pairs | How made |
+|---|---|---|---|
+| Greetings | `training/data/synthetic_greetings.jsonl` | **720** (60 templates × 12 directions) | hand-written bank, verified; anchor-checked (morning ≠ walk, how ≠ why) |
+| Code-mixed | `training/data/synthetic_codemix.jsonl` | **1,070** (360 template + 540 slot variants + 59 inject-indic + 111 inject-en) | hand-written + slot substitution + deterministic injection from `train.jsonl` |
+| Top-up mix | `training/data/mix-cycle1-topup.jsonl` | **7,932** (6,346 general + 1,586 targeted, 19.99%) | `training/build_mix.py`; 204 codemix pairs held back for the medium run |
+| Spot-check | `training/synthetic-spotcheck-cycle1.md` | **24 sampled pairs** | the user's gate — check before any training consumes these |
+
+Mix definition: `training/mix-cycle1.json` (top-up built; medium run =
+full 1,790 targeted + 50k general, definition only — 50k set not built yet).
+Builders: `training/synthetic/build_synthetic.py` (anchor + script + probe
+checks enforced in code), `training/build_mix.py` (≤20% rule asserted).
+**Groq expansion: BLOCKED — no key reachable.** Vercel's GROQ_API_KEY is a
+write-only Secret (not readable via tooling); no key in env, no HF token.
+Script ready: `training/synthetic/expand_groq.py` (dry-run verified; fails
+cleanly without a key). Needs a free Groq key from console.groq.com — then
+it paraphrases each greeting template 5× (~3,600 pairs before anchor
+filtering). **No training runs until the user spot-checks the sample.**
 
 ## The two gaps, precisely
 
