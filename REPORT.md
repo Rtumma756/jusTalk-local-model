@@ -127,6 +127,55 @@ small run that did complete changed nothing measurable.**
 - **Torch vs ONNX cross-check:** the torch base reproduces the ONNX bench
   outputs almost exactly (same errors), confirming the two runtimes agree.
 
+### Packaging status (Dec 3, 2026)
+
+`training/package.py` (merge) is validated: a merge from the Colab adapter
+reproduces the adapter's probe outputs exactly on discriminator rows
+(en→te "పది గంటలకు", te→en "the report"), while a merge from the CPU
+adapter reproduces base — the merge carries whatever adapter it is given.
+`training/export_split.py` exports the merged model to ONNX one component
+per process in fp16 (encoder 829 MB, decoder 1.46 GB, decoder-with-past
+1.40 GB); one-shot export OOMs on a 6 GB box. Encoder quantizes to q8
+416 MB with `training/quantize_one.py` (Gather must be in the op list —
+it quantizes the 256k×1024 embedding). **Decoder q8 quantization OOMs on
+this box even with a minimal script** (1.4 GB proto + output exceeds the
+6 GB cgroup); the ~900 MB shippable total needs Colab's 12 GB RAM or a
+streaming quantizer. Merge/assemble of the q8 set is therefore pending and
+moot until an adapter actually improves quality — no packaging proceeds on
+a no-op adapter.
+
+### Colab T4 full run — probe verdict (Dec 3, 2026, ~4:00–4:16 p.m. EST)
+
+The full run (5,800 pairs, 1 epoch, LoRA r=8, T4 GPU, 363 steps, finished
+3:12 p.m.) was evaluated locally against the staged adapter
+(`training/output/lora-colab-full/`, from Drive `jusTalk-lora/lora-full`) on
+the 18 probe sentences — results in `results/eval-probe-colab.json`. The
+Colab eval files (`eval-flores.json`, `eval-probe.json`) still had not
+landed in Drive as of 4:01 p.m. (~49 min after training), so this local eval
+is the verdict, not the notebook's.
+
+**The two flagship errors are NOT fixed:**
+
+| Probe error | Base | Colab adapter |
+|---|---|---|
+| en→hi "Good morning" | सुबह की **सैर** (morning walk) | सुबह की **सैर** — identical, still wrong |
+| gu→en "how are you" | Hello, **why are you?** | Hello, **why are you?** — identical, still wrong |
+| en→hi code-mixed "Meeting kal hai" | कल **हैई से मिलना** (garbled, "Meeting" dropped) | कल है, समय पर शामिल हों — less garbled, "Meeting" still dropped |
+| en→te code-mixed "Meeting kal hai" | కల హే (mangled) | కల హే — identical, still mangled |
+
+What the adapter *did* change is polish, not fixes: en→te case ending
+(పది గంటల → పది గంటలకు), te→en / gu→en article "a report" → "the report"
+(2 rows), and minor rewordings in en→hi / en→gu / en→te. 11 of 18 rows are
+identical or near-identical. **No visible fix on any of the three named
+probe errors — the full T4 run does not move quality where it matters.**
+
+Side note: the adapter pass under PEFT took 13.7 min vs 1.5 min for base
+(~9× slower on CPU). That is a PEFT/eval-harness artifact, not a property
+of the merged model — the merged weights are the same architecture with the
+adapter folded in, so they generate with no PEFT wrapper overhead. The
+Flores 200-row chrF delta is still pending; the probe verdict alone already
+fails the "visible fixes" half of the bar.
+
 **What this means:** the pipeline is proven end-to-end (data → train →
 adapter → eval) and ready for a GPU run, but no CPU run at this scale will
 produce a better model. A real fine-tune needs a T4 (free Colab/Kaggle) and

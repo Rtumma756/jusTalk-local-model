@@ -6,7 +6,9 @@ import fs from 'node:fs';
 env.cacheDir = './.cache';
 env.allowLocalModels = true;
 
-const LANG = { en: 'eng_Latn', te: 'tel_Telu', hi: 'hin_Deva', gu: 'guj_Gujr' };
+const MODEL = process.env.LOCAL_MODEL || 'Xenova/nllb-200-distilled-600M';
+// LOCAL_MODEL can be a local dir (e.g. the packaged q8 output) —
+// env.allowLocalModels is on, so pipeline() loads it from disk.
 
 const SENTENCES = {
   en: [
@@ -39,8 +41,8 @@ const CODE_MIXED = [
 ];
 
 const t0 = Date.now();
-console.log('Loading NLLB-200-distilled-600M (dtype q8)...');
-const translator = await pipeline('translation', 'Xenova/nllb-200-distilled-600M', { dtype: 'q8' });
+console.log(`Loading NLLB-200-distilled-600M (dtype q8) from ${MODEL}...`);
+const translator = await pipeline('translation', MODEL, { dtype: 'q8' });
 const loadMs = Date.now() - t0;
 console.log(`Model loaded in ${(loadMs / 1000).toFixed(1)}s`);
 
@@ -67,7 +69,7 @@ for (const cm of CODE_MIXED) await runOne(cm.from, cm.to, cm.text);
 
 const lats = results.map(r => r.ms).sort((a, b) => a - b);
 const summary = {
-  model: 'Xenova/nllb-200-distilled-600M',
+  model: MODEL,
   dtype: 'q8',
   loadMs,
   translations: results.length,
@@ -81,7 +83,8 @@ const summary = {
   results,
 };
 fs.mkdirSync('./results', { recursive: true });
-fs.writeFileSync('./results/translate.json', JSON.stringify(summary, null, 2));
+const outPath = process.env.LOCAL_MODEL ? './results/translate-packaged.json' : './results/translate.json';
+fs.writeFileSync(outPath, JSON.stringify(summary, null, 2));
 console.log('\nSUMMARY:', JSON.stringify(summary.latencyMs), `load=${(loadMs / 1000).toFixed(1)}s`);
-console.log('Wrote ./results/translate.json');
+console.log(`Wrote ${outPath}`);
 process.exit(0);
