@@ -169,12 +169,17 @@ What the adapter *did* change is polish, not fixes: en→te case ending
 identical or near-identical. **No visible fix on any of the three named
 probe errors — the full T4 run does not move quality where it matters.**
 
-Side note: the adapter pass under PEFT took 13.7 min vs 1.5 min for base
-(~9× slower on CPU). That is a PEFT/eval-harness artifact, not a property
-of the merged model — the merged weights are the same architecture with the
-adapter folded in, so they generate with no PEFT wrapper overhead. The
-Flores 200-row chrF delta is still pending; the probe verdict alone already
-fails the "visible fixes" half of the bar.
+**Flores 200-row verdict (Dec 3, 2026, evening):** base chrF 55.78 / BLEU
+28.44 vs merged Colab adapter chrF 55.53 / BLEU 28.17 — delta **chrF
+−0.25, BLEU −0.27 (n=200, 25/direction)**. Per-direction deltas are mixed
+noise: hi→te +2.81, hi→en +1.40, en→hi +0.65 up; en→te −2.29, te→hi −1.72,
+gu→en −1.56 down. **The full T4 run did not improve quality — nominally a
+hair worse overall, and neither half of the bar passed** (chrF +1 required;
+visible probe fixes required). General-domain LoRA at this scale does not
+fix greetings or code-mixing. Results in `results/eval-flores-base150.json`
+and `results/eval-flores-merged200.json` (the merged file's run is stored
+under the `base` key — eval.py labels the `--base` model that way when no
+`--adapter` is passed).
 
 **What this means:** the pipeline is proven end-to-end (data → train →
 adapter → eval) and ready for a GPU run, but no CPU run at this scale will
