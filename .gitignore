@@ -4,6 +4,9 @@ node_modules/
 results/audio/*.mp3
 training/data/flores200_dataset/
 training/data/flores200.tar.gz
+# Colab adapter staging (source of truth is Drive jusTalk-lora/lora-full);
+# 20 MB of adapter + tokenizer — never commit, package from here instead.
+training/output/lora-colab-full/
 .DS_Store
 
 __pycache__/
