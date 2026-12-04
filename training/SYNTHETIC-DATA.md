@@ -2,7 +2,7 @@
 
 **Status: CYCLE 1 VERDICT — NOT KEPT (Dec 4, 12:26 a.m.): Flores chrF
 55.78 → 55.33, en→te regressed, gu→en how→why NOT fixed. Verdict in
-`results/cycle1-verdict.md`. CYCLE 2 BUILT Dec 4 — spot-check APPROVED Dec 4, 10:22 a.m. EST ("Spot check is ok"); Colab run launched.**
+`results/cycle1-verdict.md`. CYCLE 2 BUILT Dec 4 — spot-check APPROVED Dec 4, 10:22 a.m. EST ("Spot check is ok"); Colab run completed Dec 4, ~11:09 a.m. EST. **CYCLE-2 VERDICT — NOT KEPT (Flores chrF 55.78 → 55.50; both flagship probes unfixed; see `results/cycle2-verdict.md`). Training is PARKED — two cycles, no gain; the medium run stays gated on a cycle proving a gain.****
 The user approved the cycle-1 24 sampled pairs ("1 is ok"). The Colab notebook
 (`training/finetune-colab.ipynb`) is adapted for the cycle-1 mix (7,932 rows,
 LoRA r=16, lr 2e-4, 1 epoch; adapter → Drive `jusTalk-lora/lora-cycle1`,
@@ -60,7 +60,18 @@ Cycle-1 verdict (NOT kept) drove three mix changes:
 Not in this mix: the 2,578 Groq-expanded greetings (medium run only);
 630 held-back code-mixed pairs. Config unchanged from cycle 1 (LoRA r=16,
 lr 2e-4, 1 epoch) — the mix is the variable under test, not the
-hyperparameters. The notebook is adapted for cycle 2 in the Colab session (data → mix-cycle2-topup.jsonl, adapter → Drive `jusTalk-lora/lora-cycle2`); Colab run launched Dec 4, ~10:23 a.m. after spot-check approval.
+hyperparameters. The notebook is adapted for cycle 2 (data → mix-cycle2-topup.jsonl, adapter → Drive `jusTalk-lora/lora-cycle2`); Colab run completed Dec 4, ~11:09 a.m. **Verdict: NOT KEPT — Flores chrF 55.78 → 55.50, en→te worse than cycle 1 (54.67 vs 54.80), both flagship probes unfixed; see `results/cycle2-verdict.md`. Training is parked.**
+
+## Cycle-2 verdict — NOT KEPT (Dec 4, ~11:09 a.m.)
+
+Two cycles, no gain. The mix changes (targeted share 19.99% → 10.50%, general
+Telugu +36.6%, 200 gu→en how/why contrast pairs) did not move the errors:
+en→te regressed further, gu→en "how are you" still renders "why are you",
+and en→hi "Good morning" regressed back to "morning walk" (it was fixed in
+cycle 1). 1-epoch LoRA r=16 on ~8k rows is not moving these errors. Training
+is parked; the medium 50k run stays gated on a cycle proving a gain. Resume
+only if a genuinely different lever is tried (more epochs, higher rank, or a
+different training approach) — not another top-up mix at the same scale.
 
 ## The two gaps, precisely
 
@@ -154,5 +165,5 @@ spot-check, not money.
 ## Spot-check log
 
 - **Cycle 1 (top-up mix, 7,932 rows):** approved Dec 3, ~11:38 p.m. (user: "1 is ok").
-- **Expanded greetings (Groq paraphrase, 2,578 pairs, `training/data/synthetic_greetings_expanded.jsonl`):** APPROVED Dec 4, ~12:21 a.m. (user: "4 is good"). Cleared for the medium run — which still only happens if cycle 1 proves a gain (Flores chrF +1 AND flagship probes fixed).
-- **Cycle 2 (top-up mix, 8,378 rows, `training/synthetic-spotcheck-cycle2.md`):** BUILT Dec 4 — **approved Dec 4, 10:22 a.m. EST ("Spot check is ok").** Colab run launched Dec 4, ~10:23 a.m.
+- **Expanded greetings (Groq paraphrase, 2,578 pairs, `training/data/synthetic_greetings_expanded.jsonl`):** APPROVED Dec 4, ~12:21 a.m. (user: "4 is good"). Cleared for the medium run — which still only happens if a cycle proves a gain (Flores chrF +1 AND flagship probes fixed; cycles 1 and 2 both failed).
+- **Cycle 2 (top-up mix, 8,378 rows, `training/synthetic-spotcheck-cycle2.md`):** BUILT Dec 4 — **approved Dec 4, 10:22 a.m. EST ("Spot check is ok").** Colab run completed Dec 4, ~11:09 a.m. **Verdict: NOT KEPT** (Flores chrF 55.78 → 55.50; both flagship probes unfixed). Training parked.

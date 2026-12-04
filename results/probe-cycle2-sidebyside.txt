@@ -1,0 +1,18 @@
+eng_Latn->tel_Telu | SRC: Good morning, how are you? The meeting starts at ten o'clock. | BASE: గుడ్ మార్నింగ్, మీరు ఎలా ఉన్నారు? సమావేశం పది గంటల ప్రారంభమవుతుంది. | ADAPTER: గుడ్ మార్నింగ్, మీరు ఎలా ఉన్నారు? సమావేశం పది గంటలకు ప్రారంభమవుతుంది.
+eng_Latn->tel_Telu | SRC: Please send me the report by tomorrow evening, and let me know if anything is missing. | BASE: రేపు సాయంత్రం నాకైనా నివేదిక పంపండి. ఏదైనా తప్పిపోయినట్లయితే నాకు తెలియజేయండి. | ADAPTER: రేపు సాయంత్రం నా నివేదిక పంపండి, ఏదైనా తప్పిపోయినట్లయితే నాకు తెలియజేయండి.
+eng_Latn->hin_Deva | SRC: Good morning, how are you? The meeting starts at ten o'clock. | BASE: सुबह की सैर, आप कैसे हैं? बैठक दस बजे शुरू होती है। | ADAPTER: सुबह की सैर, आप कैसे हैं? बैठक दस बजे शुरू होती है।
+eng_Latn->hin_Deva | SRC: Please send me the report by tomorrow evening, and let me know if anything is missing. | BASE: कृपया मुझे कल शाम तक रिपोर्ट भेजें, और मुझे बताएं कि क्या कुछ गायब है। | ADAPTER: कृपया कल शाम तक मुझे रिपोर्ट भेजें और अगर कुछ भी गायब है तो मुझे बताएं।
+eng_Latn->guj_Gujr | SRC: Good morning, how are you? The meeting starts at ten o'clock. | BASE: સુપ્રભાત, તમે કેવી રીતે છો? મીટિંગ 10 વાગ્યે શરૂ થાય છે. | ADAPTER: શુભ સવાર, તમે કેવી રીતે છો? બેઠક દસ વાગ્યે શરૂ થાય છે.
+eng_Latn->guj_Gujr | SRC: Please send me the report by tomorrow evening, and let me know if anything is missing. | BASE: કૃપા કરીને મને આવતીકાલે સાંજે રિપોર્ટ મોકલો, અને મને જણાવો કે જો કંઇ ખૂટે છે. | ADAPTER: કૃપા કરીને આવતીકાલે સાંજ સુધીમાં મને રિપોર્ટ મોકલો અને જો કંઇ ખૂટે છે તો મને જણાવો.
+tel_Telu->eng_Latn | SRC: నమస్కారం, మీరు ఎలా ఉన్నారు? సమావేశం పది గంటలకు ప్రారంభమవుతుంది. | BASE: Hello, how are you? The meeting starts at ten. | ADAPTER: Hello, how are you? The meeting starts at ten o'clock.
+tel_Telu->eng_Latn | SRC: దయచేసి నాకు రేపు సాయంత్రం లోపు నివేదిక పంపండి. | BASE: Please send me a report by tomorrow evening. | ADAPTER: Please send me the report by tomorrow evening.
+hin_Deva->eng_Latn | SRC: नमस्ते, आप कैसे हैं? बैठक दस बजे शुरू होगी। | BASE: Hello, how are you? The meeting will start at ten. | ADAPTER: Hello, how are you? The meeting will start at ten.
+hin_Deva->eng_Latn | SRC: कृपया मुझे कल शाम तक रिपोर्ट भेज दीजिए। | BASE: Please send me the report by tomorrow evening. | ADAPTER: Please send me the report by tomorrow evening.
+guj_Gujr->eng_Latn | SRC: નમસ્તે, તમે કેમ છો? મીટિંગ દસ વાગ્યે શરૂ થશે. | BASE: Hello, why are you? The meeting will start at ten. | ADAPTER: Hello, why are you? The meeting will start at ten.
+guj_Gujr->eng_Latn | SRC: કૃપા કરીને મને આવતીકાલે સાંજ સુધીમાં રિપોર્ટ મોકલો. | BASE: Please send me a report by tomorrow evening. | ADAPTER: Please send me the report by tomorrow evening.
+hin_Deva->tel_Telu | SRC: नमस्ते, आप कैसे हैं? बैठक दस बजे शुरू होगी। | BASE: హలో, మీరు ఎలా ఉన్నారు? సమావేశం పది గంటలకు ప్రారంభమవుతుంది. | ADAPTER: హలో, మీరు ఎలా ఉన్నారు? సమావేశం పది గంటలకు ప్రారంభమవుతుంది.
+hin_Deva->tel_Telu | SRC: कृपया मुझे कल शाम तक रिपोर्ट भेज दीजिए। | BASE: రేపు సాయంత్రం నా నివేదికను నాకు పంపండి. | ADAPTER: రేపు సాయంత్రం నా నివేదికను నాకు పంపండి.
+tel_Telu->hin_Deva | SRC: నమస్కారం, మీరు ఎలా ఉన్నారు? సమావేశం పది గంటలకు ప్రారంభమవుతుంది. | BASE: नमस्कार, आप कैसे हैं? बैठक दस बजे शुरू होगी। | ADAPTER: हैलो, आप कैसे हैं? बैठक दस बजे शुरू होगी.
+tel_Telu->hin_Deva | SRC: దయచేసి నాకు రేపు సాయంత్రం లోపు నివేదిక పంపండి. | BASE: कृपया मुझे कल शाम तक रिपोर्ट भेजें। | ADAPTER: कृपया मुझे कल शाम तक रिपोर्ट भेजें.
+eng_Latn->hin_Deva | SRC: Meeting kal hai, please join on time. | BASE: कल हैई से मिलना, कृपया समय पर शामिल हों। | ADAPTER: बैठक कल है, कृपया समय पर शामिल हों।
+eng_Latn->tel_Telu | SRC: Meeting kal hai, please join on time. | BASE: కల హే, దయచేసి సమయానికి చేరండి. | ADAPTER: మీటింగ్ కాల్ హే, దయచేసి సకాలంలో చేరండి.
