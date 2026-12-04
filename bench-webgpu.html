@@ -19,7 +19,7 @@
 <body>
 <h1>WebGPU speed bench — NLLB translation</h1>
 <p>Same 18 sentences as the desktop CPU bench. Tap Run once: it loads the model
-(~895 MB, cached after first load), warms up, then translates each sentence and
+(~450 MB, q4, cached after first load), warms up, then translates each sentence and
 times it. The bar for live calls is <b>median under 3 s per turn</b>. If WebGPU
 is not available on this phone, it says so instead of silently falling back to CPU.</p>
 <button id="run">Run bench</button>
@@ -73,11 +73,30 @@ document.getElementById('run').onclick = async (e) => {
       sumEl.innerHTML = '<div class="big fail">No WebGPU — no result</div>';
       return;
     }
-    log('WebGPU detected. Loading transformers.js + NLLB-200-distilled-600M (q8, WebGPU)...');
+    log('WebGPU detected. Loading transformers.js + NLLB-200-distilled-600M (q4, WebGPU)...');
     const t0 = performance.now();
     const { pipeline } = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3/dist/transformers.min.js');
+    // progress_callback: the model download is the slow part on a phone, so
+    // show percent + MB instead of a frozen "Loading..." line. Throttled to
+    // every 10% per file so the log stays readable.
+    let lastFile = '';
+    let lastPct = -1;
     const translator = await pipeline('translation', 'Xenova/nllb-200-distilled-600M', {
-      dtype: 'q8', device: 'webgpu',
+      dtype: 'q4', device: 'webgpu',
+      progress_callback: (p) => {
+        if (p.status === 'progress' && typeof p.progress === 'number') {
+          if (p.file !== lastFile) { lastFile = p.file; lastPct = -1; }
+          const pct = Math.floor(p.progress);
+          if (pct - lastPct >= 10) {
+            lastPct = pct;
+            const mb = p.loaded ? (p.loaded / 1048576).toFixed(0) : '?';
+            const tot = p.total ? (p.total / 1048576).toFixed(0) : '?';
+            log(`Downloading ${p.file}: ${pct}% (${mb}/${tot} MB)`);
+          }
+        } else if (p.status === 'done') {
+          log(`Loaded ${p.file}`);
+        }
+      },
     });
     log(`Model loaded in ${((performance.now() - t0) / 1000).toFixed(1)}s (device: webgpu)`);
     await translator('Hello, how are you?', { src_lang: LANG.en, tgt_lang: LANG.hi });
@@ -104,7 +123,7 @@ document.getElementById('run').onclick = async (e) => {
     const p95 = lats[Math.floor(lats.length * 0.95)];
     const mean = Math.round(lats.reduce((a, b) => a + b, 0) / lats.length);
     const pass = median < 3000;
-    sumEl.innerHTML = `<div class="big ${pass ? 'pass' : 'fail'}">${pass ? 'PASS' : 'FAIL'} — median ${median}ms, p95 ${p95}ms, mean ${mean}ms, min ${lats[0]}ms, max ${lats[lats.length - 1]}ms (${lats.length} turns, WebGPU)</div>`
+    sumEl.innerHTML = `<div class="big ${pass ? 'pass' : 'fail'}">${pass ? 'PASS' : 'FAIL'} — median ${median}ms, p95 ${p95}ms, mean ${mean}ms, min ${lats[0]}ms, max ${lats[lats.length - 1]}ms (${lats.length} turns, WebGPU, q4)</div>`
       + `<p>Bar for live calls: median under 3,000 ms. CPU on desktop was 5,600 ms median.</p>`;
     copyBtn.hidden = false;
   } catch (err) {
