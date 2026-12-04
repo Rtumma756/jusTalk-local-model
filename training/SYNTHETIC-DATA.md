@@ -2,8 +2,7 @@
 
 **Status: CYCLE 1 VERDICT — NOT KEPT (Dec 4, 12:26 a.m.): Flores chrF
 55.78 → 55.33, en→te regressed, gu→en how→why NOT fixed. Verdict in
-`results/cycle1-verdict.md`. CYCLE 2 BUILT Dec 4 — awaiting the user's
-spot-check approval before any Colab run (see "Cycle 2" below).**
+`results/cycle1-verdict.md`. CYCLE 2 BUILT Dec 4 — spot-check APPROVED Dec 4, 10:22 a.m. EST ("Spot check is ok"); Colab run launched.**
 The user approved the cycle-1 24 sampled pairs ("1 is ok"). The Colab notebook
 (`training/finetune-colab.ipynb`) is adapted for the cycle-1 mix (7,932 rows,
 LoRA r=16, lr 2e-4, 1 epoch; adapter → Drive `jusTalk-lora/lora-cycle1`,
@@ -61,8 +60,7 @@ Cycle-1 verdict (NOT kept) drove three mix changes:
 Not in this mix: the 2,578 Groq-expanded greetings (medium run only);
 630 held-back code-mixed pairs. Config unchanged from cycle 1 (LoRA r=16,
 lr 2e-4, 1 epoch) — the mix is the variable under test, not the
-hyperparameters. The notebook is NOT yet adapted for cycle 2 (do that
-only after spot-check approval); do NOT launch Colab before approval.
+hyperparameters. The notebook is adapted for cycle 2 in the Colab session (data → mix-cycle2-topup.jsonl, adapter → Drive `jusTalk-lora/lora-cycle2`); Colab run launched Dec 4, ~10:23 a.m. after spot-check approval.
 
 ## The two gaps, precisely
 
@@ -157,4 +155,4 @@ spot-check, not money.
 
 - **Cycle 1 (top-up mix, 7,932 rows):** approved Dec 3, ~11:38 p.m. (user: "1 is ok").
 - **Expanded greetings (Groq paraphrase, 2,578 pairs, `training/data/synthetic_greetings_expanded.jsonl`):** APPROVED Dec 4, ~12:21 a.m. (user: "4 is good"). Cleared for the medium run — which still only happens if cycle 1 proves a gain (Flores chrF +1 AND flagship probes fixed).
-- **Cycle 2 (top-up mix, 8,378 rows, `training/synthetic-spotcheck-cycle2.md`):** BUILT Dec 4 — **awaiting approval, NOT yet approved.** Do not launch Colab until the user checks the 24 sampled pairs.
+- **Cycle 2 (top-up mix, 8,378 rows, `training/synthetic-spotcheck-cycle2.md`):** BUILT Dec 4 — **approved Dec 4, 10:22 a.m. EST ("Spot check is ok").** Colab run launched Dec 4, ~10:23 a.m.
