@@ -1,6 +1,16 @@
 # Targeted data plan — greetings + code-mixing (only if the full-run eval is noise)
 
-**Status: CYCLE 1 BUILT Dec 3, 2026 — NOT trained, awaiting user spot-check.**
+**Status: SPOT-CHECK APPROVED Dec 3, 2026, 11:38 p.m. EST — cycle-1 training prepared, launch pending Colab execution. NOT trained yet.**
+The user approved the 24 sampled pairs ("1 is ok"). The Colab notebook
+(`training/finetune-colab.ipynb`) is adapted for the cycle-1 mix (7,932 rows,
+LoRA r=16, lr 2e-4, 1 epoch; adapter → Drive `jusTalk-lora/lora-cycle1`,
+evals → `eval-flores-cycle1.json` / `eval-probe-cycle1.json`). The training
+itself has NOT run: this environment has no GPU and Colab needs an interactive
+browser session with his Google sign-in + Drive mount. Launch path: open the
+notebook in Colab (colab.research.google.com/github/Rtumma756/jusTalk-local-model/blob/main/training/finetune-colab.ipynb),
+set Runtime → T4 GPU, Run all. After the run, copy the two eval JSONs from
+Drive into `results/` and apply the keep bar (Flores chrF +1 and probe fixes)
+before any merge or packaging.
 The 5,800-pair Colab run changed nothing (chrF −0.25, probe errors
 unchanged), so cycle 1 was built as planned. Counts below are actuals from
 `training/synthetic/build_synthetic.py`; nothing here has been trained on.
@@ -23,7 +33,7 @@ write-only Secret (not readable via tooling); no key in env, no HF token.
 Script ready: `training/synthetic/expand_groq.py` (dry-run verified; fails
 cleanly without a key). Needs a free Groq key from console.groq.com — then
 it paraphrases each greeting template 5× (~3,600 pairs before anchor
-filtering). **No training runs until the user spot-checks the sample.**
+filtering). **Spot-check approved Dec 3, 11:38 p.m. EST — gate cleared; training launch pending Colab execution (see Status).**
 
 ## The two gaps, precisely
 
