@@ -1,7 +1,10 @@
 # Targeted data plan — greetings + code-mixing (only if the full-run eval is noise)
 
-**Status: SPOT-CHECK APPROVED Dec 3, 2026, 11:38 p.m. EST — cycle-1 training prepared, launch pending Colab execution. NOT trained yet.**
-The user approved the 24 sampled pairs ("1 is ok"). The Colab notebook
+**Status: CYCLE 1 VERDICT — NOT KEPT (Dec 4, 12:26 a.m.): Flores chrF
+55.78 → 55.33, en→te regressed, gu→en how→why NOT fixed. Verdict in
+`results/cycle1-verdict.md`. CYCLE 2 BUILT Dec 4 — awaiting the user's
+spot-check approval before any Colab run (see "Cycle 2" below).**
+The user approved the cycle-1 24 sampled pairs ("1 is ok"). The Colab notebook
 (`training/finetune-colab.ipynb`) is adapted for the cycle-1 mix (7,932 rows,
 LoRA r=16, lr 2e-4, 1 epoch; adapter → Drive `jusTalk-lora/lora-cycle1`,
 evals → `eval-flores-cycle1.json` / `eval-probe-cycle1.json`). The training
@@ -34,6 +37,32 @@ Script ready: `training/synthetic/expand_groq.py` (dry-run verified; fails
 cleanly without a key). Needs a free Groq key from console.groq.com — then
 it paraphrases each greeting template 5× (~3,600 pairs before anchor
 filtering). **Spot-check approved Dec 3, 11:38 p.m. EST — gate cleared; training launch pending Colab execution (see Status).**
+
+## Cycle 2 — built Dec 4, 2026, awaiting spot-check approval
+
+Cycle-1 verdict (NOT kept) drove three mix changes:
+
+| Change | Cycle 1 | Cycle 2 |
+|---|---|---|
+| Targeted share | 19.99% (1,586 / 7,932) | **10.50% (880 / 8,378)** |
+| General Telugu rows | 3,146 | **4,298 (+36.6%)** — en→te 800→1,200, te→en 800→1,200, hi↔te 773→949/dir |
+| gu→en how→why fix | none (probe still failed) | **200 contrast pairs** (160 how + 40 why) |
+
+| Set | File | Pairs | How made |
+|---|---|---|---|
+| How/why contrast | `training/data/synthetic_how_gu_en.jsonl` | **200** (160 how + 40 why) | hand-written templates + slot substitution, `training/synthetic/how_gu_en.py`; anchor checks in code (target has how/why, never the other; source has kem/kevi-rite/kevo vs sha-mate; no probe leakage). Note: Gujarati `kem` is ambiguous — it means "why" with action verbs — so kem appears only with stative cho/che; manner always uses `kevi rite`. Minimal pairs (same stem, kevi-rite vs sha-mate) are the contrast. |
+| Extra general Telugu | `training/data/extra_general_te.jsonl` | **1,152** (800 Samanantar + 352 FLORES) | `training/build_extra_general_te.py`: Samanantar te streamed past cycle 1's first 800/dir, next 400/dir (dedup vs train.jsonl is the skip); FLORES-dev hi↔te remainder at a relaxed 40-word cap (cycle 1 used the 3–30-word lines; 176/dir remain). No eval overlap (asserted). |
+| Greetings (in mix) | `training/data/synthetic_greetings.jsonl` | **240** (20/dir) | subset of the cycle-1 bank; 9 pairs overlapping the how bank dropped (dedup) and backfilled per direction; morning anchor forced for en→hi/te/gu |
+| Code-mixed (in mix) | `training/data/synthetic_codemix.jsonl` | **440** | fresh shuffle (seed 23), first 440 |
+| Top-up mix | `training/data/mix-cycle2-topup.jsonl` | **8,378** (7,498 general + 880 targeted, 10.50%) | `training/build_mix_cycle2.py` (≤12% rule asserted; no duplicates, no probe/eval overlap asserted) |
+| Spot-check | `training/synthetic-spotcheck-cycle2.md` | **24 sampled pairs** | 8 how/why + 6 extra-Te general + 5 codemix + 5 greetings (seed 23) — the user's gate, check before any training consumes them |
+| Mix definition | `training/mix-cycle2.json` | counts + shares | exact per-direction general counts (en→te 1,200, te→en 1,200, hi→te 949, te→hi 949) |
+
+Not in this mix: the 2,578 Groq-expanded greetings (medium run only);
+630 held-back code-mixed pairs. Config unchanged from cycle 1 (LoRA r=16,
+lr 2e-4, 1 epoch) — the mix is the variable under test, not the
+hyperparameters. The notebook is NOT yet adapted for cycle 2 (do that
+only after spot-check approval); do NOT launch Colab before approval.
 
 ## The two gaps, precisely
 
@@ -128,3 +157,4 @@ spot-check, not money.
 
 - **Cycle 1 (top-up mix, 7,932 rows):** approved Dec 3, ~11:38 p.m. (user: "1 is ok").
 - **Expanded greetings (Groq paraphrase, 2,578 pairs, `training/data/synthetic_greetings_expanded.jsonl`):** APPROVED Dec 4, ~12:21 a.m. (user: "4 is good"). Cleared for the medium run — which still only happens if cycle 1 proves a gain (Flores chrF +1 AND flagship probes fixed).
+- **Cycle 2 (top-up mix, 8,378 rows, `training/synthetic-spotcheck-cycle2.md`):** BUILT Dec 4 — **awaiting approval, NOT yet approved.** Do not launch Colab until the user checks the 24 sampled pairs.

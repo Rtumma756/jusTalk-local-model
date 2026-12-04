@@ -1,0 +1,73 @@
+{
+  "cycle": 2,
+  "rule": "targeted pairs <= 12% of the mix (down from 20% in cycle 1)",
+  "why": "cycle 1 did not keep (chrF 55.78->55.33): en->te regressed and gu->en how->why persisted. Cycle 2 adds general Telugu, cuts targeted share ~in half, and targets gu->en how/why.",
+  "general": {
+    "train.jsonl": {
+      "rows": 6346,
+      "note": "5,800 Samanantar + 546 FLORES hi<->te"
+    },
+    "extra_general_te.jsonl": {
+      "rows": 1152,
+      "by_source": {
+        "samanantar-en-te": 400,
+        "samanantar-te-en": 400,
+        "flores-dev": 352
+      },
+      "note": "Samanantar: next 400/dir past cycle 1's first 800 (dedup vs train.jsonl). FLORES dev hi<->te remainder at a 40-word cap (cycle 1 used the 3-30-word lines)."
+    },
+    "total_rows": 7498,
+    "telugu_involving_rows": 4298,
+    "per_direction": {
+      "eng_Latn->guj_Gujr": 800,
+      "eng_Latn->hin_Deva": 800,
+      "eng_Latn->tel_Telu": 1200,
+      "guj_Gujr->eng_Latn": 800,
+      "hin_Deva->eng_Latn": 800,
+      "hin_Deva->tel_Telu": 949,
+      "tel_Telu->eng_Latn": 1200,
+      "tel_Telu->hin_Deva": 949
+    }
+  },
+  "targeted": {
+    "how_gu_en": {
+      "file": "training/data/synthetic_how_gu_en.jsonl",
+      "rows": 200,
+      "note": "160 gu->en 'how' + 40 'why' contrast pairs (kem/kevi-rite/kevo vs sha-mate)"
+    },
+    "greetings": {
+      "file": "training/data/synthetic_greetings.jsonl",
+      "rows": 240,
+      "note": "20 per direction, morning anchor forced"
+    },
+    "codemix": {
+      "file": "training/data/synthetic_codemix.jsonl",
+      "rows": 440,
+      "by_source": {
+        "synthetic-codemix-inject-en": 47,
+        "synthetic-codemix-inject-indic": 26,
+        "synthetic-codemix-slot": 226,
+        "synthetic-codemix-template": 141
+      }
+    },
+    "total": 880
+  },
+  "mixes": {
+    "topup": {
+      "file": "training/data/mix-cycle2-topup.jsonl",
+      "general_rows": 7498,
+      "targeted_rows": 880,
+      "targeted_how_gu_en": 200,
+      "targeted_greetings": 240,
+      "targeted_codemix": 440,
+      "total_rows": 8378,
+      "targeted_share": 0.105,
+      "status": "built, awaiting user spot-check approval",
+      "config": "LoRA r=16, lr 2e-4, 1 epoch (same as cycle 1 — the mix is the variable under test)"
+    }
+  },
+  "not_in_this_mix": {
+    "synthetic_greetings_expanded.jsonl": "2,578 Groq-paraphrased greeting pairs — cleared for the FUTURE medium run only, not this top-up.",
+    "held_back_codemix": 630
+  }
+}
